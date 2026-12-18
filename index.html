@@ -1,0 +1,2044 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f2ed">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23192720'/%3E%3Cpath d='m22 6-13 18h9l-1 12 15-20h-10z' fill='%23c9ef74'/%3E%3C/svg%3E">
+  <title>Le Défi du Jour — AreneFac</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17251f;
+      --muted: #78817b;
+      --paper: #f3f2ed;
+      --white: #fffefa;
+      --line: #e7e7df;
+      --green: #c9ef74;
+      --green-dark: #315132;
+      --orange: #e7835c;
+      --sidebar: #192720;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: var(--paper); color: var(--ink); }
+    button { font: inherit; }
+    .app { min-height: 100vh; display: grid; grid-template-columns: 258px minmax(0, 1fr); }
+    .sidebar {
+      min-height: 100vh; padding: 29px 24px 24px; display: flex; flex-direction: column;
+      background: var(--sidebar); color: #f5f6ef;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 15px; font-weight: 800; letter-spacing: .12em; }
+    .brand-mark { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; color: var(--sidebar); background: var(--green); }
+    .brand-mark svg { width: 19px; height: 19px; }
+    .side-label { margin: 62px 0 15px; color: #87948b; font-size: 10px; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+    .daily-item { display: flex; align-items: center; gap: 12px; padding: 13px 12px; border: 1px solid #39483e; border-radius: 12px; background: #23332a; }
+    .daily-icon { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: #334639; font-size: 17px; }
+    .daily-item strong { display: block; font-size: 12px; }
+    .daily-item span { display: block; margin-top: 4px; color: #a7b2aa; font-size: 10px; }
+    .side-note { margin-top: auto; padding: 17px 15px; border: 1px solid #35443a; border-radius: 14px; background: #202f26; }
+    .side-note .spark { color: var(--green); font-size: 18px; }
+    .side-note p { margin: 10px 0 0; color: #d3dad3; font-size: 11px; line-height: 1.65; }
+    .side-note b { color: #fff; }
+    .side-footer { padding-top: 18px; color: #839087; font-size: 10px; }
+
+    .main { min-width: 0; padding: 25px clamp(22px, 5vw, 72px) 50px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; max-width: 1060px; margin: 0 auto; }
+    .date { color: var(--muted); font-size: 12px; font-weight: 600; }
+    .streak { display: inline-flex; align-items: center; gap: 7px; padding: 9px 13px; border: 1px solid #e1e3d9; border-radius: 99px; background: #fafaf6; font-size: 11px; font-weight: 700; }
+    .streak span { color: var(--orange); font-size: 14px; }
+    .duel-link { display: inline-flex; align-items: center; gap: 7px; color: #53614f; text-decoration: none; font-size: 11px; font-weight: 750; }
+    .duel-link::before { content: "🏆"; font-size: 14px; }
+    .duel-link:hover { color: #263d29; text-decoration: underline; }
+    .content { width: min(100%, 820px); margin: clamp(36px, 7vh, 68px) auto 0; }
+    .eyebrow { display: flex; align-items: center; gap: 9px; color: #59715b; font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 20px; height: 2px; background: var(--orange); }
+    h1 { margin: 14px 0 10px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(36px, 5vw, 58px); font-weight: 500; letter-spacing: -.045em; line-height: 1.04; }
+    .intro-copy { max-width: 480px; margin: 0; color: #68736c; font-size: 14px; line-height: 1.7; }
+    .challenge { margin-top: 31px; overflow: hidden; border: 1px solid #e5e5dd; border-radius: 20px; background: var(--white); box-shadow: 0 14px 40px #2736280b; }
+    .challenge-head { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding: 19px 24px; border-bottom: 1px solid var(--line); }
+    .round-info { display: flex; align-items: center; gap: 11px; }
+    .round-symbol { width: 35px; height: 35px; display: grid; place-items: center; border-radius: 11px; background: #eef4df; font-size: 16px; }
+    .round-info strong { display: block; font-size: 12px; }
+    .round-info small { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+    .question-counter { color: var(--muted); font-size: 11px; font-weight: 650; }
+    .challenge-body { padding: clamp(22px, 4vw, 38px); }
+    .intro-panel { display: grid; grid-template-columns: minmax(0, 1fr) 158px; align-items: center; gap: 26px; }
+    .intro-panel h2 { margin: 0 0 12px; font-family: Georgia, "Times New Roman", serif; font-size: 28px; font-weight: 500; letter-spacing: -.025em; }
+    .intro-panel p { margin: 0; max-width: 430px; color: #717a73; font-size: 12px; line-height: 1.7; }
+    .mini-stats { display: flex; gap: 18px; margin-top: 21px; }
+    .mini-stat { color: var(--muted); font-size: 10px; }
+    .mini-stat strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: 13px; }
+    .selection-panel { display: none; }
+    .selection-panel.active { display: block; }
+    .selection-heading h2 { margin: 0 0 8px; font-family: Georgia, serif; font-size: 29px; font-weight: 500; }
+    .selection-heading p { margin: 0; color: #717a73; font-size: 11px; line-height: 1.6; }
+    .theme-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; margin-top: 21px; }
+    .theme-card { min-height: 104px; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; padding: 11px; border: 1px solid #e4e7de; border-radius: 12px; color: var(--ink); background: #fff; cursor: pointer; text-align: left; transition: .16s ease; }
+    .theme-card:hover { border-color: #b6cb92; transform: translateY(-2px); }
+    .theme-card[aria-pressed="true"] { border-color: #9cbe63; background: #f3f8e9; box-shadow: inset 0 0 0 1px #b6d376; }
+    .theme-card-emoji { font-size: 23px; line-height: 1; }
+    .theme-card strong { font-size: 10px; line-height: 1.35; }
+    .theme-card small { color: #778177; font-size: 8px; line-height: 1.4; }
+    .theme-card:focus-visible { outline: 3px solid #91b748; outline-offset: 2px; }
+    .selection-options { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 13px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .selection-options .mode-field { margin: 0; }
+    .selection-options .mode-options { grid-template-columns: 1fr; }
+    .selection-options .mode-option { min-height: 35px; }
+    .selection-level { display: grid; gap: 6px; color: #647068; font-size: 10px; font-weight: 750; }
+    .selection-level select { height: 41px; padding: 0 11px; border: 1px solid #e1e5db; border-radius: 9px; color: var(--ink); background: #fff; font: inherit; font-size: 11px; }
+    .level-hint { grid-column: 1 / -1; margin: -4px 0 0; color: #78817b; font-size: 9px; }
+    .theme-select-hidden { display: none; }
+    .anti-cheat-note { display: flex; gap: 10px; margin-top: 15px; padding: 11px 12px; border-radius: 10px; color: #59685a; background: #f2f5eb; font-size: 9px; line-height: 1.6; }
+    .anti-cheat-note strong { color: var(--ink); }
+    .selection-actions { display: flex; justify-content: space-between; gap: 9px; margin-top: 16px; }
+    .selection-actions .start-button { width: auto; min-width: 190px; margin: 0; }
+    .selection-actions .share-button { min-height: 47px; }
+    .no-cheat-detail { margin: 9px 0 0; color: #8a928b; font-size: 8px; line-height: 1.5; }
+    .profile-fields { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; margin-top: 20px; }
+    .field-label { display: grid; gap: 6px; color: #647068; font-size: 10px; font-weight: 750; }
+    .field-label input, .field-label select { width: 100%; min-width: 0; height: 41px; padding: 0 11px; border: 1px solid #e1e5db; border-radius: 9px; color: var(--ink); background: #fff; font: inherit; font-size: 11px; }
+    .field-label input:focus, .field-label select:focus { outline: 2px solid #a7c765; outline-offset: 1px; }
+    .mode-field { min-width: 0; margin: 15px 0 0; padding: 0; border: 0; }
+    .mode-field legend { margin-bottom: 8px; color: #647068; font-size: 10px; font-weight: 750; }
+    .mode-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .mode-option { min-height: 41px; display: flex; align-items: center; gap: 8px; padding: 0 10px; border: 1px solid #e1e5db; border-radius: 9px; color: #48554a; cursor: pointer; font-size: 10px; font-weight: 700; }
+    .mode-option:has(input:checked) { border-color: #b6d376; background: #f5f9ec; color: #31462c; }
+    .mode-option input { accent-color: #789c44; }
+    .profile-status { min-height: 16px; margin-top: 7px; color: #9b553f; font-size: 10px; }
+    .storage-hint { margin: 11px 0 0 !important; color: #899187 !important; font-size: 9px !important; }
+    .saved-progress { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; color: #78817b; font-size: 9px; }
+    .saved-progress span { padding: 6px 8px; border-radius: 7px; background: #f2f4ec; }
+    .saved-progress strong { color: var(--ink); }
+    .start-button, .next-button, .restart-button {
+      min-height: 47px; display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+      padding: 0 20px; border: 0; border-radius: 11px; color: #17251f; background: var(--green);
+      cursor: pointer; font-size: 12px; font-weight: 800; transition: transform .18s, background .18s;
+    }
+    .start-button { width: 100%; margin-top: 24px; }
+    .start-button:hover, .next-button:hover, .restart-button:hover { background: #bce562; transform: translateY(-1px); }
+    .start-button:focus-visible, .next-button:focus-visible, .restart-button:focus-visible, .answer:focus-visible, .share-button:focus-visible { outline: 3px solid #91b748; outline-offset: 3px; }
+    .start-button .arrow, .next-button .arrow { font-size: 16px; }
+    .start-visual { position: relative; width: 146px; height: 146px; display: grid; place-items: center; border-radius: 50%; background: #f0f3e7; }
+    .start-visual::before { content: ""; width: 100px; height: 100px; border: 1px solid #dfe8cc; border-radius: 50%; }
+    .start-visual::after { content: ""; position: absolute; width: 70px; height: 70px; border-radius: 50%; background: var(--green); }
+    .visual-sun { position: absolute; z-index: 1; font-size: 28px; }
+    .orbit-dot { position: absolute; z-index: 2; top: 20px; right: 24px; width: 11px; height: 11px; border-radius: 50%; background: var(--orange); }
+
+    .quiz-panel { display: none; }
+    .quiz-panel.active { display: block; }
+    .quiz-actions { display: flex; justify-content: flex-end; margin-bottom: 12px; }
+    .quiz-meta { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin-bottom: 26px; }
+    .progress-track { flex: 1; height: 5px; overflow: hidden; border-radius: 9px; background: #edf0e9; }
+    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: #a9cf5b; transition: width .3s ease; }
+    .timer { min-width: 63px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; color: #4a594d; font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 800; }
+    .timer.urgent { color: #c85f43; }
+    .timer svg { width: 15px; height: 15px; }
+    .question-tag { color: #778177; font-size: 10px; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; }
+    .question-title { margin: 10px 0 22px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(22px, 3.2vw, 31px); font-weight: 500; line-height: 1.26; letter-spacing: -.025em; }
+    .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .answer {
+      min-height: 58px; display: flex; align-items: center; gap: 12px; padding: 11px 14px;
+      border: 1px solid #e5e7df; border-radius: 12px; color: #29352e; background: #fff;
+      cursor: pointer; text-align: left; font-size: 12px; font-weight: 650; transition: border .16s, background .16s, transform .16s;
+    }
+    .answer:hover:not(:disabled) { transform: translateY(-1px); border-color: #b6cb92; background: #fbfdf6; }
+    .answer-key { flex: 0 0 27px; width: 27px; height: 27px; display: grid; place-items: center; border-radius: 8px; color: #748073; background: #f2f3ee; font-size: 10px; font-weight: 800; }
+    .answer.correct { border-color: #9dc85e; background: #f4f9e9; }
+    .answer.correct .answer-key { color: #fff; background: #779e43; }
+    .answer.incorrect { border-color: #e9b29f; background: #fff7f3; }
+    .answer.incorrect .answer-key { color: #fff; background: #d87858; }
+    .answer:disabled { cursor: default; }
+    .feedback { display: none; margin-top: 19px; padding: 14px 16px; border-radius: 11px; background: #f2f5eb; }
+    .feedback.show { display: block; }
+    .feedback-heading { display: flex; align-items: center; gap: 7px; margin-bottom: 5px; font-size: 11px; font-weight: 800; }
+    .feedback p { margin: 0; color: #667167; font-size: 11px; line-height: 1.6; }
+    .feedback.wrong { background: #fff4ef; }
+    .feedback.wrong .feedback-heading { color: #b95d41; }
+    .next-row { display: none; justify-content: flex-end; margin-top: 18px; }
+    .next-row.show { display: flex; }
+    .next-button { min-height: 42px; padding: 0 17px; font-size: 11px; }
+
+    .result-panel { display: none; }
+    .result-panel.active { display: block; }
+    .result-top { display: flex; align-items: center; gap: 23px; }
+    .result-score { width: 104px; height: 104px; flex: 0 0 104px; display: grid; place-content: center; border: 7px solid #e9f1d8; border-radius: 50%; background: var(--green); text-align: center; }
+    .result-score strong { font-family: Georgia, serif; font-size: 30px; font-weight: 500; line-height: 1; }
+    .result-score span { margin-top: 4px; font-size: 9px; font-weight: 750; }
+    .result-top h2 { margin: 0 0 7px; font-family: Georgia, serif; font-size: 28px; font-weight: 500; letter-spacing: -.03em; }
+    .result-top p { margin: 0; color: #707a72; font-size: 11px; line-height: 1.6; }
+    .share-card { position: relative; margin-top: 25px; padding: 19px 21px; overflow: hidden; border-radius: 14px; color: #f7f7ed; background: var(--sidebar); }
+    .share-card::after { content: "✳"; position: absolute; top: 15px; right: 18px; color: #c9ef74; opacity: .8; font-size: 39px; }
+    .share-brand { color: #c9ef74; font-size: 9px; font-weight: 850; letter-spacing: .15em; }
+    .share-card h3 { margin: 16px 0 5px; font-family: Georgia, serif; font-size: 22px; font-weight: 500; }
+    .share-score { color: #c9ef74; font-size: 34px; font-weight: 750; letter-spacing: -.05em; }
+    .share-score small { color: #b2bdb2; font-size: 11px; font-weight: 500; letter-spacing: 0; }
+    .share-motto { margin-top: 10px; color: #bbc5bc; font-size: 10px; }
+    .result-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 17px; }
+    .result-actions button[hidden] { display: none; }
+    .share-button { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 15px; border: 1px solid #dfe3d8; border-radius: 10px; color: var(--ink); background: transparent; cursor: pointer; font-size: 11px; font-weight: 750; }
+    .share-button:hover { background: #f6f7f1; }
+    .restart-button { min-height: 42px; padding: 0 15px; font-size: 11px; }
+    .share-status { min-height: 17px; margin-top: 8px; color: #55744a; font-size: 10px; }
+    .below-note { display: flex; align-items: center; gap: 10px; margin-top: 21px; color: #808981; font-size: 10px; }
+    .below-note span { color: #d7815c; font-size: 13px; }
+    .campus-section { margin-top: 26px; padding: 22px 24px; border: 1px solid #e5e5dd; border-radius: 18px; background: var(--white); }
+    .campus-heading { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+    .campus-heading h2 { margin: 0; font-family: Georgia, serif; font-size: 22px; font-weight: 500; }
+    .campus-heading span { color: #68736c; font-size: 9px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    .campus-copy { margin: 8px 0 15px; color: #78817b; font-size: 10px; line-height: 1.6; }
+    .campus-list { display: grid; gap: 7px; }
+    .campus-row { display: grid; grid-template-columns: 31px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 42px; padding: 6px 10px; border: 1px solid transparent; border-radius: 9px; background: #f7f8f3; }
+    .campus-row.mine { border-color: #c1d995; background: #f3f8e9; }
+    .campus-rank { color: #778177; font-size: 10px; font-weight: 800; text-align: center; }
+    .campus-name { overflow: hidden; color: #344138; font-size: 10px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+    .campus-points { color: #627744; font-size: 10px; font-weight: 750; white-space: nowrap; }
+    .campus-footnote { margin: 13px 0 0; color: #8a928b; font-size: 9px; line-height: 1.5; }
+
+    @media (max-width: 760px) {
+      .app { display: block; }
+      .sidebar { min-height: auto; padding: 15px 20px; flex-direction: row; align-items: center; justify-content: space-between; }
+      .side-label, .daily-item, .side-note, .side-footer { display: none; }
+      .brand-mark { width: 31px; height: 31px; }
+      .main { padding: 18px 20px 35px; }
+      .content { margin-top: 41px; }
+      .challenge { margin-top: 25px; }
+    }
+    @media (max-width: 520px) {
+      .main { padding-inline: 15px; }
+      .content { margin-top: 34px; }
+      .intro-panel { grid-template-columns: 1fr; }
+      .profile-fields { grid-template-columns: 1fr; }
+      .theme-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .selection-options { grid-template-columns: 1fr; }
+      .selection-options .mode-options { grid-template-columns: 1fr; }
+      .start-visual { display: none; }
+      .answers { grid-template-columns: 1fr; gap: 8px; }
+      .answer { min-height: 52px; }
+      .challenge-head { padding: 15px 17px; }
+      .challenge-body { padding: 21px 17px; }
+      .result-top { align-items: flex-start; gap: 15px; }
+      .result-score { width: 82px; height: 82px; flex-basis: 82px; border-width: 5px; }
+      .result-score strong { font-size: 25px; }
+      .result-top h2 { font-size: 24px; }
+      .date { font-size: 11px; }
+      .duel-link { font-size: 0; }
+      .campus-section { padding: 18px 15px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Navigation">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M13.2 2.8 5.7 13h5.1l-.5 8.2L18.3 11h-5.2l.1-8.2Z" fill="currentColor"/></svg>
+        </span>
+        <span>AreneFac</span>
+      </div>
+      <p class="side-label">Ton espace</p>
+      <div class="daily-item">
+        <span class="daily-icon" aria-hidden="true">✦</span>
+        <div><strong>Défi du jour</strong><span>Une pause qui fait du bien</span></div>
+      </div>
+      <div class="side-note">
+        <span class="spark" aria-hidden="true">✳</span>
+        <p><b>5 minutes pour toi.</b><br>Un petit défi chaque jour, de grandes idées toute l’année.</p>
+      </div>
+      <div class="side-footer">Apprendre, un jour à la fois.</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <span class="date" id="today-date"></span>
+        <a class="duel-link" href="#campus-duel">Classement campus</a>
+        <span class="streak"><span aria-hidden="true">✳</span> <span id="streak-label">Ton rendez-vous quotidien</span></span>
+      </header>
+
+      <section class="content" aria-labelledby="page-title">
+        <div class="eyebrow" id="greeting-eyebrow">Le rendez-vous du jour</div>
+        <h1 id="page-title">Un peu de curiosité.<br>Beaucoup de plaisir.</h1>
+        <p class="intro-copy">Cinq questions, quelques minutes et de nouvelles choses à raconter. Prêt·e à relever le défi ?</p>
+
+        <section class="challenge" aria-label="Défi du jour">
+          <div class="challenge-head">
+            <div class="round-info">
+              <span class="round-symbol" id="round-symbol" aria-hidden="true">🧠</span>
+              <div><strong id="round-title">Culture générale</strong><small id="round-subtitle">Édition du jour · #042</small></div>
+            </div>
+            <span class="question-counter" id="head-counter">À toi de jouer</span>
+          </div>
+          <div class="challenge-body">
+            <div class="intro-panel" id="intro-panel">
+              <div>
+                <h2>Ta dose quotidienne<br>de « aha ! »</h2>
+                <p id="challenge-description">Choisis un sujet, relève des questions corsées et grimpe jusqu’au niveau Expert. Une bonne dose de neurones, avec le sourire. 🧠</p>
+                <div class="profile-fields">
+                  <label class="field-label" for="first-name">Ton prénom
+                    <input id="first-name" name="firstName" type="text" maxlength="30" autocomplete="given-name" placeholder="Ex. Aïssatou" required>
+                  </label>
+                  <label class="field-label" for="university">Ton université
+                    <select id="university" name="university" required>
+                      <option value="">Choisir un établissement</option>
+                      <option>Université Cheikh Anta Diop de Dakar (UCAD)</option>
+                      <option>Université Gaston Berger de Saint-Louis (UGB)</option>
+                      <option>Université Alioune Diop de Bambey (UADB)</option>
+                      <option>Université Assane Seck de Ziguinchor (UASZ)</option>
+                      <option>Université Iba Der Thiam de Thiès (UIDT)</option>
+                      <option>Université Amadou Mahtar Mbow (UAM)</option>
+                      <option>Université numérique Cheikh Hamidou Kane (UNCHK)</option>
+                      <option>Autre établissement au Sénégal</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="mini-stats">
+                  <div class="mini-stat"><strong>08</strong>thèmes</div>
+                  <div class="mini-stat"><strong>30</strong>niveaux par thème</div>
+                  <div class="mini-stat"><strong>🔥 Expert</strong>au sommet</div>
+                </div>
+                <div class="saved-progress" id="saved-progress" aria-live="polite"></div>
+                <p class="storage-hint">Profil et progression conservés sur cet appareil.</p>
+                <div class="profile-status" id="profile-status" role="status"></div>
+                <button class="start-button" id="choose-theme-button">Choisir mon thème <span class="arrow" aria-hidden="true">→</span></button>
+              </div>
+              <div class="start-visual" aria-hidden="true"><span class="visual-sun">✦</span><span class="orbit-dot"></span></div>
+            </div>
+
+            <section class="selection-panel" id="selection-panel" aria-labelledby="selection-title">
+              <div class="selection-heading">
+                <div class="eyebrow">À toi de choisir</div>
+                <h2 id="selection-title">Tu veux challenger quoi ?</h2>
+                <p>Chaque thème a 30 niveaux, avec 5 questions par manche. Les 10 derniers niveaux passent en mode Expert. 🔥</p>
+              </div>
+              <div class="theme-grid" id="theme-grid" role="group" aria-label="Thèmes des questions"></div>
+              <select id="theme-select" class="theme-select-hidden" tabindex="-1" aria-hidden="true">
+                <option value="science">Sciences &amp; nature</option>
+                <option value="geography">Géographie</option>
+                <option value="culture">Culture &amp; vocabulaire</option>
+                <option value="maths">Maths &amp; logique</option>
+                <option value="senegal-history">Histoire du Sénégal</option>
+                <option value="digital">Numérique &amp; informatique</option>
+                <option value="economics">Économie &amp; budget</option>
+                <option value="english">Anglais</option>
+              </select>
+              <div class="selection-options">
+                <fieldset class="mode-field">
+                  <legend>Choisis ton mode 😈</legend>
+                  <div class="mode-options">
+                    <label class="mode-option"><input type="radio" name="mode" value="timed" checked> ⏱ Chrono · 20 s (15 s expert)</label>
+                    <label class="mode-option"><input type="radio" name="mode" value="study"> 📚 Révision libre</label>
+                  </div>
+                </fieldset>
+                <label class="selection-level" for="level-select">Ton niveau
+                  <select id="level-select"></select>
+                </label>
+                <p class="level-hint" id="level-hint"></p>
+              </div>
+              <p class="no-cheat-detail" id="mode-hint">En mode chrono, changer d’onglet compte comme une réponse manquée. Seul le chrono débloque des niveaux et rapporte des points au campus.</p>
+              <div class="anti-cheat-note">
+                <span aria-hidden="true">🤫</span>
+                <div><strong>Pas de triche !</strong> Questions et réponses mélangées à chaque manche, chrono actif et aucun retour aux questions précédentes.</div>
+              </div>
+              <p class="no-cheat-detail">L’anti-triche reste une protection de prototype dans le navigateur. Un classement fiable entre appareils demandera une validation côté serveur.</p>
+              <div class="selection-actions">
+                <button class="share-button" id="back-to-profile">← Mon profil</button>
+                <button class="start-button" id="start-button">Lancer le défi <span class="arrow" aria-hidden="true">→</span></button>
+              </div>
+            </section>
+
+            <div class="quiz-panel" id="quiz-panel" aria-live="polite">
+              <div class="quiz-actions">
+                <button class="share-button" id="change-theme-button" type="button">← Changer de thème</button>
+              </div>
+              <div class="quiz-meta">
+                <div class="progress-track" role="progressbar" aria-label="Progression du défi" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+                  <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="timer" id="timer" aria-label="Temps restant">
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"/><path d="M10 5.5V10l3 1.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  <span id="timer-value">00:20</span>
+                </div>
+              </div>
+              <div class="question-tag" id="question-tag"></div>
+              <h2 class="question-title" id="question-title"></h2>
+              <div class="answers" id="answers"></div>
+              <div class="feedback" id="feedback" role="status">
+                <div class="feedback-heading" id="feedback-heading"></div>
+                <p id="feedback-copy"></p>
+              </div>
+              <div class="next-row" id="next-row"><button class="next-button" id="next-button">Question suivante <span class="arrow" aria-hidden="true">→</span></button></div>
+            </div>
+
+            <div class="result-panel" id="result-panel" aria-live="polite">
+              <div class="result-top">
+                <div class="result-score"><strong id="score-big">0/5</strong><span>BONNES RÉPONSES</span></div>
+                <div><div class="eyebrow">Défi terminé</div><h2 id="result-title">Bien joué !</h2><p id="result-copy"></p></div>
+              </div>
+              <div class="share-card" id="share-card">
+                <div class="share-brand">ARENEFAC · DÉFI DU JOUR</div>
+                <h3 id="share-name">Ma curiosité du jour</h3>
+                <div class="share-motto" id="share-university"></div>
+                <div class="share-score"><span id="share-score">0/5</span> <small>bonnes réponses</small></div>
+                <div class="share-motto">Et toi, tu fais combien ? ✳</div>
+              </div>
+              <div class="result-actions">
+                <button class="restart-button" id="next-level-button" hidden>Niveau suivant →</button>
+                <button class="share-button" id="change-theme-result-button">Changer de thème</button>
+                <button class="share-button" id="share-button"><span aria-hidden="true">↗</span> Partager ma carte</button>
+                <button class="share-button" id="download-button"><span aria-hidden="true">↓</span> Télécharger l’image</button>
+                <button class="restart-button" id="restart-button">Rejouer <span aria-hidden="true">↻</span></button>
+              </div>
+              <div class="share-status" id="share-status" role="status"></div>
+            </div>
+          </div>
+        </section>
+        <section class="campus-section" id="campus-duel" aria-labelledby="campus-title">
+          <div class="campus-heading">
+            <h2 id="campus-title">Duel inter-universités</h2>
+            <span>Classement des campus</span>
+          </div>
+          <p class="campus-copy" id="campus-copy">En mode chrono, chaque bonne réponse rapporte un point à ton université. Joue pour faire monter ton campus.</p>
+          <div class="campus-list" id="campus-list" aria-live="polite"></div>
+          <p class="campus-footnote">Prototype local : les points sont sauvegardés sur cet appareil. Un classement partagé entre étudiant·es nécessitera un serveur.</p>
+        </section>
+        <div class="below-note"><span aria-hidden="true">✳</span> Pas besoin d’être expert·e. Juste curieux·se.</div>
+        <div class="profile-status" id="storage-status" role="status" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+  <script>
+    const questions = [
+      {
+        category: "Sciences · Le corps humain",
+        prompt: "Quel organe consomme le plus d’énergie au repos ?",
+        options: ["Le cerveau", "Le cœur", "Les poumons", "Les reins"],
+        answer: 0,
+        explanation: "Même au repos, le cerveau utilise environ 20 % de l’énergie du corps. Pas étonnant qu’une journée de révisions fatigue !"
+      },
+      {
+        category: "Nature · Tout est lié",
+        prompt: "Comment appelle-t-on le phénomène qui permet aux plantes de transformer la lumière en énergie ?",
+        options: ["La fermentation", "La photosynthèse", "La pollinisation", "La germination"],
+        answer: 1,
+        explanation: "Grâce à la photosynthèse, les plantes utilisent la lumière, l’eau et le CO₂ pour fabriquer des sucres — et libérer de l’oxygène."
+      },
+      {
+        category: "Géographie · À l’horizon",
+        prompt: "Quelle est la capitale de l’Australie ?",
+        options: ["Sydney", "Melbourne", "Canberra", "Perth"],
+        answer: 2,
+        explanation: "C’est Canberra ! La ville a été choisie comme compromis entre Sydney et Melbourne, qui se disputaient le titre."
+      },
+      {
+        category: "Espace · Prends de la hauteur",
+        prompt: "Combien de temps met environ la lumière du Soleil pour atteindre la Terre ?",
+        options: ["8 minutes", "8 secondes", "1 heure", "24 minutes"],
+        answer: 0,
+        explanation: "La lumière file à près de 300 000 km/s, mais le Soleil est à environ 150 millions de kilomètres : il lui faut un peu plus de 8 minutes."
+      },
+      {
+        category: "Culture · Un mot juste",
+        prompt: "Que signifie l’adjectif « éphémère » ?",
+        options: ["Qui est très ancien", "Qui dure peu de temps", "Qui est difficile à voir", "Qui revient souvent"],
+        answer: 1,
+        explanation: "Éphémère veut dire « qui ne dure qu’un temps très court ». Comme cette petite pause quiz — mais les faits, eux, restent !"
+      }
+    ];
+
+    const themes = {
+      science: [
+        questions[0],
+        questions[1],
+        questions[3],
+        {
+          category: "Nature · Écosystèmes",
+          prompt: "Quel gaz les plantes absorbent-elles pendant la photosynthèse ?",
+          options: ["L’oxygène", "Le dioxyde de carbone", "L’hélium", "L’azote"],
+          answer: 1,
+          explanation: "Les plantes absorbent le dioxyde de carbone (CO₂) et rejettent de l’oxygène pendant la photosynthèse."
+        },
+        {
+          category: "Sciences · Botanique",
+          prompt: "Quel pigment donne souvent leur couleur verte aux feuilles ?",
+          options: ["La mélanine", "La chlorophylle", "L’hémoglobine", "La kératine"],
+          answer: 1,
+          explanation: "La chlorophylle capte une partie de la lumière nécessaire à la photosynthèse et donne leur couleur verte aux feuilles."
+        }
+      ],
+      geography: [
+        questions[2],
+        {
+          category: "Sénégal · Repères",
+          prompt: "Sur quelle presqu’île se trouve Dakar ?",
+          options: ["Le Cap-Vert", "Le Cap-Bon", "La presqu’île du Sinaï", "La presqu’île Ibérique"],
+          answer: 0,
+          explanation: "Dakar s’étend sur la presqu’île du Cap-Vert, le point le plus occidental du continent africain."
+        },
+        {
+          category: "Sénégal · Pays voisins",
+          prompt: "Combien de pays partagent une frontière terrestre avec le Sénégal ?",
+          options: ["3", "4", "5", "6"],
+          answer: 2,
+          explanation: "Le Sénégal partage ses frontières avec la Mauritanie, le Mali, la Guinée, la Guinée-Bissau et la Gambie."
+        },
+        {
+          category: "Sénégal · Paysages",
+          prompt: "Quel lac sénégalais est connu pour sa couleur rosée ?",
+          options: ["Le lac de Guiers", "Le lac Retba", "Le lac Tchad", "Le lac Rose de Kédougou"],
+          answer: 1,
+          explanation: "Le lac Retba, aussi appelé lac Rose, doit ses teintes aux micro-organismes et à sa forte salinité."
+        },
+        {
+          category: "Sénégal · Géographie",
+          prompt: "Quel océan borde le Sénégal à l’ouest ?",
+          options: ["L’océan Indien", "L’océan Arctique", "L’océan Atlantique", "L’océan Pacifique"],
+          answer: 2,
+          explanation: "Le Sénégal possède une façade maritime sur l’Atlantique, où se trouve notamment le port de Dakar."
+        }
+      ],
+      culture: [
+        questions[4],
+        {
+          category: "Vocabulaire · Un mot juste",
+          prompt: "Que veut dire « bénévole » ?",
+          options: ["Qui agit sans être rémunéré", "Qui travaille la nuit", "Qui apprend très vite", "Qui vient d’un autre pays"],
+          answer: 0,
+          explanation: "Une personne bénévole donne de son temps librement, sans recevoir de rémunération pour cette activité."
+        },
+        {
+          category: "Vocabulaire · Un mot juste",
+          prompt: "Une personne persévérante est une personne qui…",
+          options: ["change souvent d’avis", "continue malgré les difficultés", "préfère travailler seule", "parle plusieurs langues"],
+          answer: 1,
+          explanation: "La persévérance, c’est continuer ses efforts même lorsque l’objectif demande du temps."
+        },
+        {
+          category: "Vocabulaire · Un mot juste",
+          prompt: "Une phrase ambiguë peut…",
+          options: ["avoir plusieurs sens", "être très courte", "être toujours fausse", "rimer avec une autre"],
+          answer: 0,
+          explanation: "Une formulation ambiguë peut être comprise de plusieurs façons. Le contexte aide à lever le doute."
+        },
+        {
+          category: "Sénégal · Langues",
+          prompt: "Quelle est la langue officielle du Sénégal ?",
+          options: ["Le wolof", "Le français", "Le pulaar", "Le sérère"],
+          answer: 1,
+          explanation: "Le français est la langue officielle du Sénégal. Le wolof, le pulaar, le sérère et d’autres langues nationales sont aussi parlés."
+        }
+      ],
+      maths: [
+        {
+          category: "Maths · Calcul mental",
+          prompt: "Combien font 25 % de 80 ?",
+          options: ["10", "20", "25", "40"],
+          answer: 1,
+          explanation: "25 %, c’est un quart. Un quart de 80 donne 20."
+        },
+        {
+          category: "Maths · Géométrie",
+          prompt: "Quel est le périmètre d’un rectangle de 5 cm sur 3 cm ?",
+          options: ["8 cm", "15 cm", "16 cm", "30 cm"],
+          answer: 2,
+          explanation: "Le périmètre vaut 2 × (longueur + largeur), soit 2 × (5 + 3) = 16 cm."
+        },
+        {
+          category: "Maths · Équations",
+          prompt: "Si x + 7 = 12, quelle est la valeur de x ?",
+          options: ["3", "5", "7", "19"],
+          answer: 1,
+          explanation: "On soustrait 7 des deux côtés : x = 12 − 7, donc x = 5."
+        },
+        {
+          category: "Logique · Suites",
+          prompt: "Quel nombre complète la suite : 3, 6, 12, 24, … ?",
+          options: ["30", "36", "42", "48"],
+          answer: 3,
+          explanation: "Chaque nombre est multiplié par 2. Après 24 vient donc 48."
+        },
+        {
+          category: "Maths · Calcul mental",
+          prompt: "Combien font 7 × 8 ?",
+          options: ["54", "56", "58", "64"],
+          answer: 1,
+          explanation: "7 × 8 = 56. Astuce : 7 × 4 = 28, puis on double."
+        }
+      ],
+      "senegal-history": [
+        {
+          category: "Sénégal · Histoire",
+          prompt: "En quelle année le Sénégal accède-t-il à l’indépendance ?",
+          options: ["1945", "1958", "1960", "1963"],
+          answer: 2,
+          explanation: "Le Sénégal devient indépendant en 1960. Le 4 avril est célébré comme la fête nationale."
+        },
+        {
+          category: "Sénégal · Histoire",
+          prompt: "Qui fut le premier président de la République du Sénégal ?",
+          options: ["Léopold Sédar Senghor", "Abdou Diouf", "Abdoulaye Wade", "Macky Sall"],
+          answer: 0,
+          explanation: "Léopold Sédar Senghor, poète et homme politique, fut le premier président du Sénégal indépendant."
+        },
+        {
+          category: "Sénégal · Culture",
+          prompt: "Quel penseur est à l’origine de la confrérie mouride ?",
+          options: ["Cheikh Anta Diop", "El Hadj Malick Sy", "Cheikh Ahmadou Bamba", "Lat Dior"],
+          answer: 2,
+          explanation: "Cheikh Ahmadou Bamba, aussi appelé Serigne Touba, a fondé la confrérie mouride à la fin du XIXe siècle."
+        },
+        {
+          category: "Sénégal · Patrimoine",
+          prompt: "Au large de quelle ville se trouve l’île de Gorée ?",
+          options: ["Saint-Louis", "Dakar", "Ziguinchor", "Kaolack"],
+          answer: 1,
+          explanation: "L’île de Gorée se situe au large de Dakar. Elle est inscrite au patrimoine mondial de l’UNESCO."
+        },
+        {
+          category: "Sénégal · Littérature",
+          prompt: "Qui a écrit le recueil de poésie « Chants d’ombre » ?",
+          options: ["Ousmane Sembène", "Mariama Bâ", "Léopold Sédar Senghor", "Cheikh Hamidou Kane"],
+          answer: 2,
+          explanation: "« Chants d’ombre », publié en 1945, est un recueil de poésie de Léopold Sédar Senghor."
+        }
+      ],
+      digital: [
+        {
+          category: "Numérique · Les bases",
+          prompt: "Que signifie le sigle HTML ?",
+          options: ["HyperText Markup Language", "High Transfer Machine Link", "Home Tool Markup List", "Hyperlink Text Mode Language"],
+          answer: 0,
+          explanation: "HTML signifie HyperText Markup Language. Il sert à structurer le contenu des pages web."
+        },
+        {
+          category: "Numérique · Informatique",
+          prompt: "Quels chiffres sont utilisés dans le système binaire ?",
+          options: ["0 et 1", "1 et 2", "0 à 7", "0 à 9"],
+          answer: 0,
+          explanation: "Le système binaire n’utilise que 0 et 1. Les ordinateurs s’appuient sur cette représentation."
+        },
+        {
+          category: "Numérique · Cybersécurité",
+          prompt: "Quel est le principal objectif d’un message de phishing ?",
+          options: ["Accélérer le Wi-Fi", "Voler des informations personnelles", "Mettre à jour un écran", "Compresser des fichiers"],
+          answer: 1,
+          explanation: "Le phishing cherche à tromper une personne pour lui soutirer des données comme un mot de passe ou des coordonnées bancaires."
+        },
+        {
+          category: "Numérique · Cybersécurité",
+          prompt: "Quel mot de passe est le plus difficile à deviner ?",
+          options: ["password123", "Aissatou2005", "12345678", "T!mBa-7qL9#v"],
+          answer: 3,
+          explanation: "Un mot de passe long, unique et composé de différents types de caractères est plus difficile à deviner. Utilise un gestionnaire si possible."
+        },
+        {
+          category: "Numérique · Informatique",
+          prompt: "À quoi sert principalement un processeur (CPU) ?",
+          options: ["À exécuter des instructions", "À afficher les couleurs", "À connecter une souris", "À imprimer des documents"],
+          answer: 0,
+          explanation: "Le processeur exécute les instructions des programmes et coordonne une grande partie des opérations de l’ordinateur."
+        }
+      ],
+      economics: [
+        {
+          category: "Économie · Notions clés",
+          prompt: "Que décrit l’inflation ?",
+          options: ["Une baisse générale des prix", "Une hausse générale des prix", "Une hausse des salaires uniquement", "Une baisse de la monnaie en circulation"],
+          answer: 1,
+          explanation: "L’inflation correspond à une hausse générale et durable des prix, qui réduit le pouvoir d’achat si les revenus ne suivent pas."
+        },
+        {
+          category: "Budget · Les bases",
+          prompt: "Comment calculer simplement le solde d’un budget ?",
+          options: ["Dépenses − revenus", "Revenus − dépenses", "Revenus × dépenses", "Revenus + dépenses"],
+          answer: 1,
+          explanation: "Le solde se calcule en soustrayant les dépenses des revenus. Un résultat positif correspond à un excédent."
+        },
+        {
+          category: "Économie · Travail",
+          prompt: "Le salaire net est le montant…",
+          options: ["avant les cotisations", "reçu après les retenues", "fixé par les impôts", "versé uniquement en espèces"],
+          answer: 1,
+          explanation: "Le salaire net est le montant versé après déduction des cotisations et retenues applicables."
+        },
+        {
+          category: "Budget · Épargne",
+          prompt: "À quoi sert principalement une épargne de précaution ?",
+          options: ["À financer les imprévus", "À éviter tout budget", "À remplacer un revenu chaque mois", "À payer uniquement les loisirs"],
+          answer: 0,
+          explanation: "Une épargne de précaution aide à faire face à des dépenses imprévues, comme une réparation ou un frais urgent."
+        },
+        {
+          category: "Économie · Offre et demande",
+          prompt: "Si la demande augmente alors que l’offre reste stable, le prix a tendance à…",
+          options: ["augmenter", "disparaître", "rester toujours nul", "baisser automatiquement"],
+          answer: 0,
+          explanation: "Toutes choses égales par ailleurs, une hausse de la demande face à une offre stable tend à faire monter le prix."
+        }
+      ],
+      english: [
+        {
+          category: "Anglais · Vocabulaire",
+          prompt: "Que signifie « library » en anglais ?",
+          options: ["Une librairie", "Une bibliothèque", "Un laboratoire", "Une librairie en ligne"],
+          answer: 1,
+          explanation: "« Library » signifie « bibliothèque ». Pour une librairie où l’on achète des livres, on dit plutôt « bookshop » ou « bookstore »."
+        },
+        {
+          category: "Anglais · Grammaire",
+          prompt: "Quel est le pluriel de « child » ?",
+          options: ["childs", "childes", "children", "childrens"],
+          answer: 2,
+          explanation: "« Child » a un pluriel irrégulier : « children »."
+        },
+        {
+          category: "Anglais · Verbes",
+          prompt: "Quel est le prétérit du verbe « to go » ?",
+          options: ["goed", "went", "gone", "going"],
+          answer: 1,
+          explanation: "« To go » est irrégulier : son prétérit est « went »."
+        },
+        {
+          category: "Anglais · Expressions",
+          prompt: "Que veut dire « How are you? » ?",
+          options: ["Où vas-tu ?", "Comment vas-tu ?", "Quel âge as-tu ?", "À quelle heure ?"],
+          answer: 1,
+          explanation: "« How are you? » signifie « Comment vas-tu ? » ou « Comment allez-vous ? »."
+        },
+        {
+          category: "Anglais · Grammaire",
+          prompt: "Complète : « She ___ a student. »",
+          options: ["am", "are", "is", "be"],
+          answer: 2,
+          explanation: "Avec « she », la bonne forme du verbe « to be » au présent est « is »."
+        }
+      ]
+    };
+
+    const additionalThemeQuestions = {
+      science: [
+        {
+          category: "Espace · Système solaire",
+          prompt: "Quelle planète est la plus proche du Soleil ?",
+          options: ["Vénus", "Mercure", "Mars", "Jupiter"],
+          answer: 1,
+          explanation: "Mercure est la planète la plus proche du Soleil et aussi la plus petite du système solaire."
+        },
+        {
+          category: "Espace · La Lune",
+          prompt: "Quel est le satellite naturel de la Terre ?",
+          options: ["Titan", "La Lune", "Phobos", "Europe"],
+          answer: 1,
+          explanation: "La Lune est le seul satellite naturel permanent de la Terre."
+        },
+        {
+          category: "Sciences · Matière",
+          prompt: "À pression normale, à quelle température l’eau bout-elle ?",
+          options: ["0 °C", "50 °C", "100 °C", "150 °C"],
+          answer: 2,
+          explanation: "Au niveau de la mer, l’eau bout à 100 °C. Cette température varie avec la pression et l’altitude."
+        },
+        {
+          category: "Sciences · Corps humain",
+          prompt: "Combien d’os compte environ le squelette adulte ?",
+          options: ["106", "206", "306", "406"],
+          answer: 1,
+          explanation: "Le squelette adulte compte généralement 206 os. Certains os se soudent au cours de la croissance."
+        },
+        {
+          category: "Sciences · Physique",
+          prompt: "Quelle est l’unité de mesure de la force dans le système international ?",
+          options: ["Le joule", "Le watt", "Le newton", "Le volt"],
+          answer: 2,
+          explanation: "La force se mesure en newtons, du nom du physicien Isaac Newton."
+        }
+      ],
+      geography: [
+        {
+          category: "Géographie · Continents",
+          prompt: "Quel est le plus vaste continent ?",
+          options: ["L’Afrique", "L’Asie", "L’Europe", "L’Amérique du Sud"],
+          answer: 1,
+          explanation: "L’Asie est le plus vaste continent, avec près d’un tiers des terres émergées."
+        },
+        {
+          category: "Géographie · Afrique",
+          prompt: "Quelle est la capitale du Mali ?",
+          options: ["Bamako", "Conakry", "Niamey", "Ouagadougou"],
+          answer: 0,
+          explanation: "Bamako est la capitale du Mali. Elle se trouve sur les rives du fleuve Niger."
+        },
+        {
+          category: "Géographie · Monde",
+          prompt: "Dans quel continent se trouve le Pérou ?",
+          options: ["L’Afrique", "L’Asie", "L’Amérique du Sud", "L’Europe"],
+          answer: 2,
+          explanation: "Le Pérou se situe sur la côte pacifique de l’Amérique du Sud."
+        },
+        {
+          category: "Géographie · Climat",
+          prompt: "Quelle ligne imaginaire sépare la Terre en hémisphères Nord et Sud ?",
+          options: ["Le tropique du Cancer", "Le méridien de Greenwich", "L’équateur", "Le cercle polaire"],
+          answer: 2,
+          explanation: "L’équateur est une ligne imaginaire à égale distance des pôles qui sépare les deux hémisphères."
+        },
+        {
+          category: "Géographie · Déserts",
+          prompt: "Quel est le plus grand désert chaud du monde ?",
+          options: ["Le désert de Gobi", "Le Sahara", "Le Kalahari", "Le désert d’Atacama"],
+          answer: 1,
+          explanation: "Le Sahara est le plus grand désert chaud du monde. Les déserts polaires sont plus vastes, mais sont froids."
+        }
+      ],
+      culture: [
+        {
+          category: "Vocabulaire · Synonymes",
+          prompt: "Quel mot est un synonyme de « joyeux » ?",
+          options: ["Heureux", "Inquiet", "Fatigué", "Sévère"],
+          answer: 0,
+          explanation: "« Joyeux » et « heureux » expriment tous deux un sentiment de bonheur."
+        },
+        {
+          category: "Vocabulaire · Contraires",
+          prompt: "Quel est le contraire de « visible » ?",
+          options: ["Lisible", "Invisible", "Clair", "Immobile"],
+          answer: 1,
+          explanation: "Le préfixe « in- » exprime ici le contraire : invisible signifie qu’on ne peut pas voir."
+        },
+        {
+          category: "Français · Figures de style",
+          prompt: "Une métaphore sert principalement à…",
+          options: ["rapprocher deux idées sans outil de comparaison", "indiquer une date", "poser une question", "répéter un son"],
+          answer: 0,
+          explanation: "La métaphore rapproche deux éléments sans « comme » ni autre outil de comparaison explicite."
+        },
+        {
+          category: "Vocabulaire · Méthode",
+          prompt: "Un classement chronologique suit l’ordre…",
+          options: ["alphabétique", "des tailles", "du temps", "des couleurs"],
+          answer: 2,
+          explanation: "Chronologique signifie organisé selon l’ordre dans lequel les événements se déroulent dans le temps."
+        },
+        {
+          category: "Français · Argumentation",
+          prompt: "Argumenter, c’est…",
+          options: ["défendre une idée avec des raisons", "raconter sans ordre", "résumer un dictionnaire", "lire à voix haute"],
+          answer: 0,
+          explanation: "Argumenter consiste à soutenir une idée en présentant des arguments et, souvent, des exemples."
+        }
+      ],
+      maths: [
+        {
+          category: "Maths · Moyenne",
+          prompt: "Quelle est la moyenne de 4, 6 et 8 ?",
+          options: ["5", "6", "7", "18"],
+          answer: 1,
+          explanation: "On additionne les valeurs (4 + 6 + 8 = 18), puis on divise par 3 : la moyenne est 6."
+        },
+        {
+          category: "Maths · Fractions",
+          prompt: "Combien font la moitié de 50 ?",
+          options: ["15", "20", "25", "30"],
+          answer: 2,
+          explanation: "La moitié de 50 correspond à 50 ÷ 2 = 25."
+        },
+        {
+          category: "Maths · Équations",
+          prompt: "Si 3x = 18, combien vaut x ?",
+          options: ["3", "6", "9", "15"],
+          answer: 1,
+          explanation: "On divise les deux côtés par 3 : x = 18 ÷ 3 = 6."
+        },
+        {
+          category: "Maths · Géométrie",
+          prompt: "Quelle est l’aire d’un carré de 6 cm de côté ?",
+          options: ["12 cm²", "24 cm²", "36 cm²", "48 cm²"],
+          answer: 2,
+          explanation: "L’aire d’un carré est côté × côté : 6 × 6 = 36 cm²."
+        },
+        {
+          category: "Maths · Puissances",
+          prompt: "Combien vaut 2³ ?",
+          options: ["6", "8", "9", "12"],
+          answer: 1,
+          explanation: "2³ signifie 2 × 2 × 2, ce qui donne 8."
+        }
+      ],
+      "senegal-history": [
+        {
+          category: "Sénégal · Histoire",
+          prompt: "Quelle organisation a précédé l’Union africaine ?",
+          options: ["La CEDEAO", "L’Organisation de l’unité africaine", "La Ligue arabe", "L’ONU"],
+          answer: 1,
+          explanation: "L’Organisation de l’unité africaine (OUA), fondée en 1963, a été remplacée par l’Union africaine en 2002."
+        },
+        {
+          category: "Sénégal · Littérature",
+          prompt: "Qui a écrit « Une si longue lettre » ?",
+          options: ["Mariama Bâ", "Aminata Sow Fall", "Ken Bugul", "Fatou Diome"],
+          answer: 0,
+          explanation: "Mariama Bâ est l’autrice sénégalaise du roman épistolaire « Une si longue lettre », publié en 1979."
+        },
+        {
+          category: "Sénégal · Histoire",
+          prompt: "Quelle figure historique est associée à la résistance du royaume du Cayor ?",
+          options: ["Lat Dior", "Soundiata Keïta", "Samory Touré", "Mansa Moussa"],
+          answer: 0,
+          explanation: "Lat Dior Diop, damel du Cayor, est une figure majeure de la résistance à la conquête coloniale française."
+        },
+        {
+          category: "Sénégal · Repères",
+          prompt: "Quelle ville est la capitale du Sénégal depuis l’indépendance ?",
+          options: ["Thiès", "Saint-Louis", "Dakar", "Kaolack"],
+          answer: 2,
+          explanation: "Dakar est la capitale du Sénégal et son principal centre administratif."
+        },
+        {
+          category: "Sénégal · Culture",
+          prompt: "Quel nom est aussi donné à Cheikh Ahmadou Bamba ?",
+          options: ["Serigne Touba", "Borom Ndar", "Buur Sine", "Damèl du Cayor"],
+          answer: 0,
+          explanation: "Cheikh Ahmadou Bamba est également connu sous le nom de Serigne Touba, en référence à la ville de Touba."
+        }
+      ],
+      digital: [
+        {
+          category: "Numérique · Web",
+          prompt: "Que signale généralement le « S » de HTTPS ?",
+          options: ["Une connexion sécurisée", "Un site sportif", "Une page sans images", "Un serveur scolaire"],
+          answer: 0,
+          explanation: "HTTPS chiffre les échanges entre le navigateur et le site, ce qui aide à protéger les données en transit."
+        },
+        {
+          category: "Numérique · Bureautique",
+          prompt: "Quel caractère commence généralement une formule dans un tableur ?",
+          options: ["#", "=", "@", "&"],
+          answer: 1,
+          explanation: "Dans les tableurs courants, une formule commence par le signe égal, par exemple =SOMME(A1:A5)."
+        },
+        {
+          category: "Numérique · Web",
+          prompt: "Que désigne principalement une URL ?",
+          options: ["L’adresse d’une ressource sur le Web", "Un type de clavier", "Un format d’image", "Un antivirus"],
+          answer: 0,
+          explanation: "Une URL est l’adresse qui permet de localiser une page ou une autre ressource sur le Web."
+        },
+        {
+          category: "Numérique · Cybersécurité",
+          prompt: "À quoi sert l’authentification à deux facteurs ?",
+          options: ["À ajouter une preuve d’identité", "À doubler la vitesse Internet", "À partager un mot de passe", "À effacer l’historique"],
+          answer: 0,
+          explanation: "Elle demande une deuxième preuve, en plus du mot de passe, pour rendre l’accès à un compte plus difficile à détourner."
+        },
+        {
+          category: "Numérique · Raccourcis",
+          prompt: "Sur la plupart des PC, quel raccourci copie un élément sélectionné ?",
+          options: ["Ctrl + C", "Ctrl + V", "Ctrl + Z", "Ctrl + P"],
+          answer: 0,
+          explanation: "Ctrl + C copie la sélection. Ctrl + V la colle, Ctrl + Z annule et Ctrl + P lance l’impression."
+        }
+      ],
+      economics: [
+        {
+          category: "Budget · Dépenses",
+          prompt: "Le loyer mensuel est généralement une dépense…",
+          options: ["fixe", "imprévisible", "exceptionnelle", "facultative chaque mois"],
+          answer: 0,
+          explanation: "Le loyer est généralement une dépense fixe : son montant et sa fréquence changent peu à court terme."
+        },
+        {
+          category: "Maths · Budget",
+          prompt: "Combien représentent 10 % de 50 000 ?",
+          options: ["500", "5 000", "10 000", "25 000"],
+          answer: 1,
+          explanation: "10 % correspond à un dixième : 50 000 ÷ 10 = 5 000."
+        },
+        {
+          category: "Économie · Notions clés",
+          prompt: "Le coût d’opportunité correspond…",
+          options: ["à la meilleure option à laquelle on renonce", "au prix le plus bas du marché", "à une taxe sur les achats", "au montant d’un salaire brut"],
+          answer: 0,
+          explanation: "Choisir une option signifie renoncer à une autre : le coût d’opportunité est la valeur de la meilleure option abandonnée."
+        },
+        {
+          category: "Économie · Monnaie",
+          prompt: "Quelle est une fonction essentielle de la monnaie ?",
+          options: ["Faciliter les échanges", "Fixer les notes d’examen", "Produire des biens", "Supprimer les budgets"],
+          answer: 0,
+          explanation: "La monnaie sert notamment de moyen d’échange, d’unité de compte et de réserve de valeur."
+        },
+        {
+          category: "Économie · Épargne",
+          prompt: "Un intérêt sur une épargne est généralement…",
+          options: ["une rémunération de l’argent déposé", "une facture d’électricité", "un remboursement de transport", "un impôt sur les achats"],
+          answer: 0,
+          explanation: "Dans un produit d’épargne rémunéré, l’intérêt est une somme versée en contrepartie de l’argent placé."
+        }
+      ],
+      english: [
+        {
+          category: "Anglais · Grammaire",
+          prompt: "Complète : « They ___ ready. »",
+          options: ["is", "am", "are", "be"],
+          answer: 2,
+          explanation: "Avec le sujet pluriel « they », on utilise « are » au présent du verbe « to be »."
+        },
+        {
+          category: "Anglais · Vocabulaire",
+          prompt: "Quel est le contraire de « cold » ?",
+          options: ["Warm", "Slow", "Small", "Late"],
+          answer: 0,
+          explanation: "« Warm » signifie « chaud » ou « tiède » ; c’est le contraire de « cold »."
+        },
+        {
+          category: "Anglais · Expressions",
+          prompt: "Que signifie « I don’t understand » ?",
+          options: ["Je ne sais pas", "Je ne comprends pas", "Je ne suis pas d’accord", "Je ne me souviens pas"],
+          answer: 1,
+          explanation: "« I don’t understand » signifie « Je ne comprends pas »."
+        },
+        {
+          category: "Anglais · Vocabulaire",
+          prompt: "Que signifie « yesterday » ?",
+          options: ["Demain", "Aujourd’hui", "Hier", "La semaine prochaine"],
+          answer: 2,
+          explanation: "« Yesterday » signifie « hier »."
+        },
+        {
+          category: "Anglais · Verbes",
+          prompt: "Quel est le prétérit de « to eat » ?",
+          options: ["eated", "ate", "eaten", "eating"],
+          answer: 1,
+          explanation: "« To eat » est irrégulier : son prétérit est « ate » et son participe passé est « eaten »."
+        }
+      ]
+    };
+
+    Object.entries(additionalThemeQuestions).forEach(([theme, additions]) => themes[theme].push(...additions));
+
+    const themeDetails = {
+      science: { title: "Sciences & nature", emoji: "🔬", description: "Bio, physique, espace" },
+      geography: { title: "Géographie", emoji: "🌍", description: "Sénégal et monde" },
+      culture: { title: "Culture & vocabulaire", emoji: "📖", description: "Langue, littérature, idées" },
+      maths: { title: "Maths & logique", emoji: "🧮", description: "Calcul, raisonnement, équations" },
+      "senegal-history": { title: "Histoire du Sénégal", emoji: "🦁", description: "Repères et patrimoine" },
+      digital: { title: "Numérique & informatique", emoji: "💻", description: "Web, code, cybersécurité" },
+      economics: { title: "Économie & budget", emoji: "💸", description: "Argent, choix, société" },
+      english: { title: "Anglais", emoji: "🇬🇧", description: "Grammaire et expressions" }
+    };
+
+    function makeQuestion(category, prompt, options, answer, explanation) {
+      return { category, prompt, options, answer, explanation };
+    }
+
+    const expertThemeQuestions = {
+      science: [
+        makeQuestion("Sciences · Expert", "Une résistance de 4 Ω est traversée par un courant de 3 A. Quelle tension mesure-t-on ?", ["0,75 V", "7 V", "12 V", "24 V"], 2, "La loi d’Ohm donne U = R × I, donc 4 × 3 = 12 volts."),
+        makeQuestion("Sciences · Expert", "Une masse de 2 kg subit une accélération de 3 m/s². Quelle force nette agit sur elle ?", ["1,5 N", "5 N", "6 N", "9 N"], 2, "Avec la deuxième loi de Newton, F = m × a : 2 × 3 = 6 newtons."),
+        makeQuestion("Sciences · Expert", "Si le pH d’une solution passe de 5 à 3, sa concentration en ions H⁺ est multipliée par…", ["2", "10", "100", "1 000"], 2, "L’échelle du pH est logarithmique : une baisse de 2 unités correspond à 100 fois plus d’ions H⁺."),
+        makeQuestion("Sciences · Expert", "Combien de molécules y a-t-il environ dans 0,5 mole d’une substance ?", ["3,01 × 10²³", "6,02 × 10²³", "1,20 × 10²⁴", "3,01 × 10²⁴"], 0, "Une mole contient environ 6,02 × 10²³ entités. La moitié donne 3,01 × 10²³."),
+        makeQuestion("Sciences · Expert", "Dans le croisement Aa × Aa, quelle proportion théorique de descendants est aa ?", ["0 %", "25 %", "50 %", "75 %"], 1, "Le tableau de croisement donne AA, Aa, Aa et aa : un cas sur quatre, soit 25 %."),
+        makeQuestion("Sciences · Expert", "Un objet de 2 kg se déplace à 3 m/s. Quelle est son énergie cinétique ?", ["3 J", "6 J", "9 J", "18 J"], 2, "L’énergie cinétique vaut ½mv² : ½ × 2 × 3² = 9 joules."),
+        makeQuestion("Sciences · Expert", "Quelle est la période d’un signal de fréquence 50 Hz ?", ["0,002 s", "0,02 s", "0,2 s", "2 s"], 1, "La période T est l’inverse de la fréquence : 1/50 = 0,02 seconde."),
+        makeQuestion("Sciences · Expert", "Quelle équation équilibre correctement la formation de l’eau ?", ["H₂ + O₂ → H₂O", "2H₂ + O₂ → 2H₂O", "H₂ + 2O₂ → H₂O", "2H₂ + 2O₂ → H₂O"], 1, "Deux molécules de dihydrogène réagissent avec une molécule de dioxygène pour former deux molécules d’eau."),
+        makeQuestion("Sciences · Expert", "Lors de la réplication de l’ADN, quelle base s’apparie avec la cytosine (C) ?", ["Adénine (A)", "Thymine (T)", "Guanine (G)", "Uracile (U)"], 2, "Dans l’ADN, la cytosine s’apparie avec la guanine ; l’adénine s’apparie avec la thymine."),
+        makeQuestion("Sciences · Expert", "Quel processus cellulaire produit la majeure partie de l’ATP en présence d’oxygène ?", ["La fermentation lactique", "La respiration cellulaire", "La mitose", "La transcription"], 1, "La respiration cellulaire aérobie, notamment dans les mitochondries, produit la majeure partie de l’ATP.")
+      ],
+      geography: [
+        makeQuestion("Géographie · Expert", "Quel fleuve donne son nom à la Gambie et traverse presque tout le pays avant l’Atlantique ?", ["Le fleuve Gambie", "Le fleuve Sénégal", "Le Niger", "Le Bandama"], 0, "Le fleuve Gambie traverse le pays d’est en ouest et se jette dans l’océan Atlantique."),
+        makeQuestion("Géographie · Expert", "Le Sahel est une zone de transition entre le Sahara et…", ["la forêt équatoriale", "les savanes plus humides", "la toundra", "les montagnes alpines"], 1, "Le Sahel forme une bande semi-aride entre le Sahara au nord et les savanes plus humides au sud."),
+        makeQuestion("Géographie · Expert", "Quels cours d’eau se rejoignent près de Bafoulabé pour former le fleuve Sénégal ?", ["Le Bafing et le Bakoye", "Le Niger et le Bani", "Le Saloum et la Casamance", "Le Falémé et la Gambie"], 0, "Le Bafing et le Bakoye se rejoignent à Bafoulabé, au Mali, pour former le fleuve Sénégal."),
+        makeQuestion("Géographie · Expert", "Le détroit de Bab-el-Mandeb relie la mer Rouge au…", ["golfe d’Aden", "golfe Persique", "golfe de Guinée", "canal de Suez"], 0, "Bab-el-Mandeb relie la mer Rouge au golfe d’Aden, entre la Corne de l’Afrique et la péninsule Arabique."),
+        makeQuestion("Géographie · Expert", "Quel grand fleuve africain traverse l’équateur deux fois ?", ["Le Nil", "Le Congo", "Le Zambèze", "Le Limpopo"], 1, "Le cours du fleuve Congo forme une large boucle qui franchit deux fois l’équateur."),
+        makeQuestion("Géographie · Expert", "Quel pays entoure presque entièrement la Gambie, à l’exception de sa façade maritime ?", ["La Guinée", "Le Sénégal", "La Mauritanie", "Le Mali"], 1, "La Gambie est presque entièrement enclavée dans le Sénégal, sauf son ouverture sur l’Atlantique."),
+        makeQuestion("Géographie · Expert", "Quelle péninsule porte le point le plus occidental du continent africain ?", ["Le Cap-Vert", "Le Cap-Bon", "Le Sinaï", "La péninsule Arabique"], 0, "La pointe des Almadies, sur la presqu’île du Cap-Vert au Sénégal, est le point le plus occidental de l’Afrique continentale."),
+        makeQuestion("Géographie · Expert", "Quel est le fuseau horaire légal du Sénégal ?", ["UTC−1", "UTC", "UTC+1", "UTC+2"], 1, "Le Sénégal utilise le temps universel coordonné, UTC+0, toute l’année."),
+        makeQuestion("Géographie · Expert", "Quelle est la principale source du fleuve Sénégal ?", ["Le massif du Fouta-Djalon", "Le mont Kilimandjaro", "Le plateau éthiopien", "Le massif de l’Atlas"], 0, "Le Bafing, principale branche du fleuve Sénégal, prend sa source dans le massif du Fouta-Djalon en Guinée."),
+        makeQuestion("Géographie · Expert", "En quelle année l’île de Gorée a-t-elle été inscrite au patrimoine mondial de l’UNESCO ?", ["1960", "1978", "1989", "2002"], 1, "L’île de Gorée a été inscrite sur la liste du patrimoine mondial de l’UNESCO en 1978.")
+      ],
+      culture: [
+        makeQuestion("Culture · Expert", "Quelle figure de style associe deux termes contradictoires, comme « un silence assourdissant » ?", ["Une anaphore", "Un oxymore", "Une métonymie", "Une litote"], 1, "L’oxymore rapproche deux mots de sens opposé pour créer une image frappante."),
+        makeQuestion("Culture · Expert", "La répétition d’un même mot au début de plusieurs phrases s’appelle…", ["une anaphore", "une ellipse", "une antiphrase", "une périphrase"], 0, "L’anaphore répète un mot ou groupe de mots au début de plusieurs propositions ou vers."),
+        makeQuestion("Culture · Expert", "Complète correctement : « Bien qu’il ___ tard, nous continuons. »", ["est", "soit", "sera", "était"], 1, "Après « bien que », le subjonctif est attendu : « bien qu’il soit tard »."),
+        makeQuestion("Culture · Expert", "Quel genre narratif adopte principalement « Une si longue lettre » de Mariama Bâ ?", ["Le roman épistolaire", "Le théâtre en vers", "Le conte merveilleux", "L’autobiographie en fragments"], 0, "Le roman est construit comme une longue lettre adressée par Ramatoulaye à son amie Aïssatou."),
+        makeQuestion("Culture · Expert", "Quel auteur sénégalais a publié « Le Ventre de l’Atlantique » ?", ["Mariama Bâ", "Fatou Diome", "Aminata Sow Fall", "Ken Bugul"], 1, "Fatou Diome a publié ce roman en 2003, autour notamment de la migration et des imaginaires liés à l’Europe."),
+        makeQuestion("Culture · Expert", "En narratologie, un narrateur qui raconte une histoire dont il est aussi un personnage est dit…", ["hétérodiégétique", "homodiégétique", "omniscient externe", "anachronique"], 1, "Un narrateur homodiégétique appartient à l’histoire qu’il raconte ; s’il en est le personnage principal, on parle d’autodiégétique."),
+        makeQuestion("Culture · Expert", "Comment appelle-t-on le début d’un récit qui installe l’histoire et ses personnages ?", ["Le dénouement", "L’incipit", "L’épilogue", "La didascalie"], 1, "L’incipit est le début d’un récit ; il présente souvent les personnages, le cadre et la situation initiale."),
+        makeQuestion("Culture · Expert", "Quel trio est historiquement associé à l’émergence du mouvement de la Négritude ?", ["Senghor, Césaire et Damas", "Senghor, Sembène et Diop", "Bâ, Kane et Diome", "Césaire, Fanon et Lumumba"], 0, "Léopold Sédar Senghor, Aimé Césaire et Léon-Gontran Damas sont les trois figures fondatrices le plus souvent citées."),
+        makeQuestion("Culture · Expert", "Quelle figure de style consiste à remplacer un terme par une expression qui le décrit ?", ["Une périphrase", "Un chiasme", "Une gradation", "Une assonance"], 0, "La périphrase désigne une réalité par une expression descriptive, par exemple « la Ville Lumière » pour Paris."),
+        makeQuestion("Culture · Expert", "Dans une argumentation, une concession sert à…", ["reconnaître partiellement un argument adverse avant de défendre sa thèse", "changer de sujet sans transition", "répéter la conclusion", "remplacer les exemples par des définitions"], 0, "La concession admet un point de vue opposé, puis le nuance ou le dépasse pour renforcer le raisonnement.")
+      ],
+      maths: [
+        makeQuestion("Maths · Expert", "Quelles sont les racines de x² − 5x + 6 = 0 ?", ["1 et 6", "−2 et −3", "2 et 3", "−1 et 6"], 2, "Le trinôme se factorise en (x − 2)(x − 3), donc ses racines sont 2 et 3."),
+        makeQuestion("Maths · Expert", "Si f(x) = 3x² − 4x, quelle est la valeur de f′(2) ?", ["4", "8", "12", "16"], 1, "f′(x) = 6x − 4 ; en x = 2, f′(2) = 12 − 4 = 8."),
+        makeQuestion("Maths · Expert", "On lance trois fois une pièce équilibrée. Quelle est la probabilité d’obtenir exactement deux faces ?", ["1/8", "3/8", "1/2", "5/8"], 1, "Il y a 3 suites favorables sur 8 issues équiprobables : la probabilité est 3/8."),
+        makeQuestion("Maths · Expert", "Quel est le déterminant de la matrice [[2, 3], [1, 4]] ?", ["−5", "2", "5", "11"], 2, "Le déterminant vaut 2×4 − 3×1 = 5."),
+        makeQuestion("Maths · Expert", "Combien vaut log₂(32) ?", ["4", "5", "8", "16"], 1, "Le logarithme demande quelle puissance de 2 donne 32 ; comme 2⁵ = 32, le résultat est 5."),
+        makeQuestion("Maths · Expert", "Quelle est la limite de (x² − 1)/(x − 1) lorsque x tend vers 1 ?", ["0", "1", "2", "La limite n’existe pas"], 2, "On factorise x² − 1 = (x − 1)(x + 1). Pour x différent de 1, l’expression vaut x + 1, dont la limite est 2."),
+        makeQuestion("Maths · Expert", "Quelle est la valeur de l’intégrale de x entre 0 et 2 ?", ["1", "2", "3", "4"], 1, "Une primitive de x est x²/2 ; entre 0 et 2, cela donne 2."),
+        makeQuestion("Maths · Expert", "Dans les nombres complexes, combien vaut i⁴ si i² = −1 ?", ["−1", "0", "1", "i"], 2, "i⁴ = (i²)² = (−1)² = 1."),
+        makeQuestion("Maths · Expert", "Une valeur augmente de 15 %, puis baisse de 15 %. Par rapport au départ, elle est…", ["identique", "en hausse de 2,25 %", "en baisse de 2,25 %", "en baisse de 15 %"], 2, "Avec une base 100, on obtient 115 puis 115×0,85 = 97,75, soit une baisse de 2,25 %."),
+        makeQuestion("Maths · Expert", "Quelle est la dérivée de ln(x) pour x > 0 ?", ["x", "1/x", "ln(x)/x", "eˣ"], 1, "La dérivée de la fonction logarithme népérien ln(x) est 1/x sur les réels strictement positifs.")
+      ],
+      "senegal-history": [
+        makeQuestion("Sénégal · Histoire · Expert", "En quelle année Blaise Diagne est-il élu député à la Chambre des députés française ?", ["1895", "1914", "1922", "1945"], 1, "Blaise Diagne est élu député en 1914, devenant le premier Africain élu à la Chambre des députés française."),
+        makeQuestion("Sénégal · Histoire · Expert", "Quelle ville fut la capitale de l’Afrique-Occidentale française avant Dakar ?", ["Bamako", "Saint-Louis", "Conakry", "Abidjan"], 1, "Saint-Louis fut la capitale de l’AOF avant que Dakar ne lui succède en 1902."),
+        makeQuestion("Sénégal · Histoire · Expert", "Quel royaume Lat Dior a-t-il gouverné comme damel ?", ["Le Baol", "Le Cayor", "Le Sine", "Le Djolof"], 1, "Lat Dior Diop fut damel du Cayor et une figure de la résistance à la conquête coloniale."),
+        makeQuestion("Sénégal · Histoire · Expert", "Entre quelles années la Confédération de Sénégambie a-t-elle existé ?", ["1960–1965", "1974–1981", "1982–1989", "1990–2000"], 2, "La Confédération de Sénégambie a été créée en 1982 et dissoute en 1989."),
+        makeQuestion("Sénégal · Histoire · Expert", "En quelle année Cheikh Anta Diop publie-t-il « Nations nègres et culture » ?", ["1936", "1954", "1963", "1977"], 1, "L’ouvrage majeur de Cheikh Anta Diop paraît en 1954."),
+        makeQuestion("Sénégal · Cinéma · Expert", "Quel film d’Ousmane Sembène, sorti en 1963, est souvent présenté comme le premier court métrage africain de fiction réalisé par un Africain ?", ["Xala", "La Noire de…", "Borom Sarret", "Moolaadé"], 2, "« Borom Sarret » (1963) est un court métrage pionnier d’Ousmane Sembène."),
+        makeQuestion("Sénégal · Histoire · Expert", "En quelle année l’Afrique-Occidentale française (AOF) est-elle créée ?", ["1895", "1904", "1910", "1946"], 0, "L’AOF est créée en 1895 comme fédération des colonies françaises d’Afrique de l’Ouest."),
+        makeQuestion("Sénégal · Patrimoine · Expert", "En quelle année l’île de Gorée est-elle inscrite au patrimoine mondial ?", ["1960", "1978", "1988", "2000"], 1, "L’île de Gorée est inscrite au patrimoine mondial de l’UNESCO en 1978."),
+        makeQuestion("Sénégal · Histoire · Expert", "Quel souverain du Djolof est traditionnellement associé à la bataille de Danki en 1549 ?", ["Lat Dior", "Le buurba Lélé Fouli Fak Ndiaye", "Maba Diakhou Bâ", "Faidherbe"], 1, "La bataille de Danki en 1549 marque l’affirmation du Cayor ; le buurba Lélé Fouli Fak Ndiaye y est défait."),
+        makeQuestion("Sénégal · Histoire · Expert", "Quel événement marque la rupture de la Fédération du Mali en 1960 ?", ["La création de la CEDEAO", "Le retrait du Sénégal de la fédération", "La fusion avec la Guinée", "La fondation de l’OUA"], 1, "La Fédération du Mali, formée avec le Sénégal et le Soudan français, se dissout en 1960 après le retrait du Sénégal.")
+      ],
+      digital: [
+        makeQuestion("Numérique · Expert", "Quel est le rôle principal du DNS sur Internet ?", ["Associer des noms de domaine à des adresses IP", "Chiffrer tous les fichiers", "Attribuer des mots de passe", "Compresser les pages web"], 0, "Le DNS traduit les noms de domaine lisibles, comme example.com, en adresses IP utilisées par les machines."),
+        makeQuestion("Numérique · Expert", "Combien de bits contient une adresse IPv4 ?", ["16", "32", "64", "128"], 1, "Une adresse IPv4 comporte 32 bits ; IPv6 en utilise 128."),
+        makeQuestion("Numérique · Expert", "Que produit une fonction de hachage cryptographique comme SHA-256 ?", ["Un condensé de 256 bits", "Une clé privée de 256 octets", "Une archive compressée", "Une adresse IP"], 0, "SHA-256 produit un condensé (hash) de 256 bits ; ce n’est pas un chiffrement réversible."),
+        makeQuestion("Numérique · Expert", "Dans un chiffrement symétrique, les deux parties utilisent…", ["la même clé secrète", "uniquement une clé publique", "deux mots de passe sans lien", "aucune clé"], 0, "Le chiffrement symétrique utilise la même clé secrète pour chiffrer et déchiffrer."),
+        makeQuestion("Numérique · Expert", "Dans une base relationnelle, à quoi sert une clé primaire ?", ["À identifier de façon unique chaque ligne", "À chiffrer la base entière", "À trier les colonnes par couleur", "À créer une sauvegarde"], 0, "Une clé primaire identifie chaque enregistrement de manière unique dans une table."),
+        makeQuestion("Numérique · Expert", "Que signifie un code HTTP 404 ?", ["Accès refusé", "Ressource introuvable", "Erreur interne du serveur", "Redirection permanente"], 1, "Le statut 404 indique que le serveur ne trouve pas la ressource demandée."),
+        makeQuestion("Numérique · Expert", "Que décrit le terme « open source » ?", ["Un logiciel dont le code est accessible selon une licence", "Un logiciel forcément gratuit et sans règles", "Un ordinateur sans système", "Un site toujours public"], 0, "Un logiciel open source fournit son code selon une licence qui définit les droits d’utilisation, de modification et de partage."),
+        makeQuestion("Numérique · Expert", "Combien de bits composent un octet ?", ["4", "8", "16", "32"], 1, "Un octet est composé de 8 bits."),
+        makeQuestion("Numérique · Expert", "Quelle propriété distingue le chiffrement asymétrique ?", ["Il utilise une paire de clés publique et privée", "Il n’utilise aucun algorithme", "Il ne fonctionne qu’hors ligne", "Il transforme les données en code binaire uniquement"], 0, "Le chiffrement asymétrique repose sur une paire de clés liées : une publique et une privée."),
+        makeQuestion("Numérique · Expert", "Dans une API REST, quelle méthode HTTP est normalement utilisée pour lire une ressource ?", ["GET", "POST", "PATCH", "DELETE"], 0, "GET est la méthode HTTP couramment utilisée pour demander la lecture d’une ressource.")
+      ],
+      economics: [
+        makeQuestion("Économie · Expert", "Si le taux d’intérêt nominal est de 5 % et l’inflation de 7 %, le taux réel approximatif est…", ["+12 %", "+2 %", "−2 %", "−12 %"], 2, "L’approximation du taux réel est le taux nominal moins l’inflation : 5 % − 7 % = −2 %."),
+        makeQuestion("Économie · Expert", "À 10 % d’intérêt composé annuel, que deviennent 100 après deux ans ?", ["110", "120", "121", "200"], 2, "Le calcul est 100 × 1,10² = 121."),
+        makeQuestion("Économie · Expert", "Que mesure le produit intérieur brut (PIB) ?", ["La valeur des biens et services finaux produits sur un territoire pendant une période", "Le patrimoine total des ménages", "Les seules exportations d’un pays", "Le budget annuel de l’État"], 0, "Le PIB mesure la valeur de la production finale réalisée sur un territoire au cours d’une période donnée."),
+        makeQuestion("Économie · Expert", "Si le prix augmente de 10 % et la quantité demandée baisse de 20 %, l’élasticité-prix de la demande est…", ["−2", "−0,5", "0,5", "2"], 0, "L’élasticité est le pourcentage de variation de quantité divisé par celui du prix : −20 % / 10 % = −2."),
+        makeQuestion("Économie · Expert", "Un déficit budgétaire apparaît lorsque…", ["les dépenses dépassent les recettes", "les recettes dépassent les dépenses", "l’épargne égale les revenus", "les exportations dépassent les importations"], 0, "Un déficit budgétaire signifie que les dépenses publiques dépassent les recettes sur la période considérée."),
+        makeQuestion("Économie · Expert", "Le coût marginal correspond au coût…", ["supplémentaire de production d’une unité de plus", "total de toutes les ventes", "fixe d’une entreprise", "moyen par consommateur"], 0, "Le coût marginal mesure le coût supplémentaire associé à la production d’une unité additionnelle."),
+        makeQuestion("Économie · Expert", "Un pays a un avantage comparatif dans une activité lorsqu’il…", ["supporte un coût d’opportunité relativement plus faible", "produit toujours le plus grand volume", "n’importe aucun produit", "dispose du plus grand territoire"], 0, "L’avantage comparatif repose sur un coût d’opportunité relatif plus faible, pas nécessairement sur une production absolue plus élevée."),
+        makeQuestion("Économie · Expert", "L’indice des prix à la consommation sert surtout à suivre…", ["l’évolution moyenne des prix d’un panier de biens et services", "le nombre d’emplois publics", "la production agricole uniquement", "le taux de change d’une devise"], 0, "L’IPC suit l’évolution des prix d’un panier représentatif de biens et services consommés par les ménages."),
+        makeQuestion("Économie · Expert", "Une externalité négative survient lorsqu’une activité…", ["impose un coût à des tiers non reflété dans le prix", "augmente le revenu de tous les acteurs", "réduit le coût privé à zéro", "supprime toute concurrence"], 0, "La pollution est un exemple d’externalité négative : une partie de son coût est supportée par des tiers."),
+        makeQuestion("Économie · Expert", "Quel outil relève principalement de la politique monétaire ?", ["Le taux directeur de la banque centrale", "Le budget d’un ministère", "Le taux de TVA voté par le Parlement", "Les dépenses d’une mairie"], 0, "La banque centrale agit sur les conditions monétaires notamment par ses taux directeurs.")
+      ],
+      english: [
+        makeQuestion("Anglais · Expert", "Complete the second conditional: « If I ___ more time, I would learn Wolof. »", ["have", "had", "will have", "would have"], 1, "The second conditional uses « if + past simple » followed by « would + verb »: If I had…"),
+        makeQuestion("Anglais · Expert", "Choose the correct passive form: « The report ___ by the students yesterday. »", ["wrote", "was written", "has wrote", "is writing"], 1, "The past simple passive is formed with « was/were + past participle »: was written."),
+        makeQuestion("Anglais · Expert", "Complete: « She ___ in Dakar since 2021. »", ["lives", "lived", "has lived", "is live"], 2, "The present perfect with « since » describes a situation that began in the past and continues: has lived."),
+        makeQuestion("Anglais · Expert", "Change to reported speech: He said, « I am tired. »", ["He said he is tired.", "He said he was tired.", "He says he tired.", "He said I was tired."], 1, "In reported speech after a past reporting verb, « am » commonly shifts back to « was »: He said he was tired."),
+        makeQuestion("Anglais · Expert", "Complete: « The researcher to ___ I spoke was helpful. »", ["who", "whom", "whose", "which"], 1, "« Whom » is the object of the preposition « to » in formal English."),
+        makeQuestion("Anglais · Expert", "Complete: « Despite ___ exhausted, she finished the assignment. »", ["be", "being", "was", "to be"], 1, "« Despite » is followed by a noun or gerund, so « being exhausted » is correct."),
+        makeQuestion("Anglais · Expert", "Which sentence uses the past perfect continuous correctly ?", ["They had been studying for hours before the exam.", "They have been study before the exam.", "They had studying for hours.", "They were been studying for hours."], 0, "The past perfect continuous is formed with « had been + verb-ing » and emphasizes duration before a past moment."),
+        makeQuestion("Anglais · Expert", "What does the phrasal verb « to give up » mean ?", ["To continue", "To abandon or stop trying", "To distribute", "To discover"], 1, "« To give up » means to stop trying or abandon an effort."),
+        makeQuestion("Anglais · Expert", "Complete: « Neither the lecturer nor the students ___ aware of the change. »", ["was", "were", "is", "has been"], 1, "With « neither…nor », the verb often agrees with the nearer subject; here « students » is plural, so « were »."),
+        makeQuestion("Anglais · Expert", "Which relative pronoun refers to a person as the subject of a clause ?", ["which", "who", "where", "whose"], 1, "« Who » refers to a person performing the action in a relative clause.")
+      ]
+    };
+
+    function variantQuestion(category, prompt, answer, distractors, explanation) {
+      const options = [...new Set([String(answer), ...distractors.map(String)])];
+      if (options.length !== 4) throw new Error(`Question invalide : ${prompt}`);
+      return makeQuestion(category, prompt, options, 0, explanation);
+    }
+
+    function generateQuestionGroup(factories, count) {
+      return Array.from({ length: count }, (_, index) => {
+        const family = index % factories.length;
+        const variation = Math.floor(index / factories.length) + 1;
+        return factories[family](variation);
+      });
+    }
+
+    const geographyFacts = {
+      africaCapitals: [
+        ["Nigeria", "Abuja"], ["Ghana", "Accra"], ["Rwanda", "Kigali"], ["Ethiopia", "Addis-Abeba"], ["Algérie", "Alger"], ["Kenya", "Nairobi"], ["Namibie", "Windhoek"], ["Botswana", "Gaborone"], ["Madagascar", "Antananarivo"], ["Tunisie", "Tunis"]
+      ],
+      asiaCapitals: [
+        ["Japon", "Tokyo"], ["Corée du Sud", "Séoul"], ["Thaïlande", "Bangkok"], ["Népal", "Katmandou"], ["Vietnam", "Hanoï"], ["Mongolie", "Oulan-Bator"], ["Cambodge", "Phnom Penh"], ["Pakistan", "Islamabad"], ["Jordanie", "Amman"], ["Laos", "Vientiane"]
+      ],
+      europeCapitals: [
+        ["Portugal", "Lisbonne"], ["Autriche", "Vienne"], ["Pologne", "Varsovie"], ["Norvège", "Oslo"], ["Finlande", "Helsinki"], ["Hongrie", "Budapest"], ["Croatie", "Zagreb"], ["Roumanie", "Bucarest"], ["Irlande", "Dublin"], ["Bulgarie", "Sofia"]
+      ],
+      americasCapitals: [
+        ["Pérou", "Lima"], ["Chili", "Santiago"], ["Colombie", "Bogotá"], ["Cuba", "La Havane"], ["Jamaïque", "Kingston"], ["Uruguay", "Montevideo"], ["Équateur", "Quito"], ["Bolivie", "Sucre"], ["Costa Rica", "San José"], ["Panama", "Panama"]
+      ],
+      rivers: [
+        ["Amazone", "Amérique du Sud", "Pérou"], ["Danube", "Europe", "Allemagne"], ["Mékong", "Asie", "Plateau tibétain"], ["Zambèze", "Afrique", "Zambie"], ["Rhin", "Europe", "Alpes suisses"], ["Yangzi Jiang", "Asie", "Plateau tibétain"], ["Colorado", "Amérique du Nord", "Montagnes Rocheuses"], ["Volga", "Europe", "Russie"], ["Orange", "Afrique", "Lesotho"], ["Gange", "Asie", "Himalaya"]
+      ],
+      straits: [
+        ["Gibraltar", "Atlantique et Méditerranée"], ["Béring", "Pacifique et Arctique"], ["Malacca", "océan Indien et mer de Chine méridionale"], ["Ormuz", "golfe Persique et golfe d’Oman"], ["Dardanelles", "mer Égée et mer de Marmara"], ["Douvres", "Manche et mer du Nord"], ["Bab-el-Mandeb", "mer Rouge et golfe d’Aden"], ["Bosphore", "mer Noire et mer de Marmara"], ["Magellan", "Atlantique et Pacifique"], ["Torres", "mer de Corail et mer d’Arafura"]
+      ],
+      mountains: [
+        ["Kilimandjaro", "Tanzanie"], ["Aconcagua", "Argentine"], ["Denali", "États-Unis"], ["Mont Blanc", "Alpes"], ["K2", "Himalaya-Karakoram"], ["Elbrouz", "Caucase"], ["Mont Kenya", "Kenya"], ["Puncak Jaya", "Nouvelle-Guinée"], ["Vinson", "Antarctique"], ["Mont Fuji", "Japon"]
+      ],
+      islands: [
+        ["Islande", "Atlantique Nord"], ["Bornéo", "Asie du Sud-Est"], ["Tasmanie", "Australie"], ["Cuba", "Caraïbes"], ["Madagascar", "océan Indien"], ["Sicile", "Méditerranée"], ["Honshu", "Japon"], ["Groenland", "Atlantique Nord"], ["Sri Lanka", "océan Indien"], ["Java", "Indonésie"]
+      ],
+      tectonic: [
+        ["La faille de San Andreas", "limite entre les plaques Pacifique et Nord-américaine"], ["La fosse des Mariannes", "zone de subduction de la plaque Pacifique"], ["L’Islande", "dorsale médio-atlantique"], ["Les Andes", "subduction de la plaque de Nazca"], ["La vallée du Rift", "divergence de plaques en Afrique de l’Est"], ["L’Himalaya", "collision des plaques indienne et eurasienne"], ["Le Japon", "convergence de plusieurs plaques tectoniques"], ["Les Alpes", "collision des plaques africaine et eurasienne"], ["La Nouvelle-Zélande", "limite entre les plaques Pacifique et australienne"], ["Les Açores", "jonction de plaques dans l’Atlantique"]
+      ],
+      climate: [
+        ["Mousson", "des pluies saisonnières liées à l’inversion des vents"], ["Toundra", "un climat froid avec un sous-sol souvent gelé"], ["Méditerranéen", "des étés secs et des hivers doux et humides"], ["Équatorial", "des températures élevées et des pluies fréquentes"], ["Continental", "une forte amplitude thermique annuelle à l’intérieur des terres"], ["Désertique", "des précipitations très faibles"], ["Océanique", "des températures modérées par la mer"], ["Alpin", "des températures qui diminuent avec l’altitude"], ["Tropical de savane", "une alternance de saisons sèche et humide"], ["Polaire", "des températures basses et des précipitations faibles"]
+      ],
+      geographicLines: [
+        ["Équateur", "0° de latitude"], ["Méridien de Greenwich", "0° de longitude"], ["Tropique du Cancer", "environ 23,5° nord"], ["Tropique du Capricorne", "environ 23,5° sud"], ["Cercle arctique", "environ 66,5° nord"], ["Cercle antarctique", "environ 66,5° sud"], ["Ligne de changement de date", "près de 180° de longitude"], ["Parallèle 45° nord", "à mi-chemin entre l’équateur et le pôle Nord"], ["Parallèle 30° sud", "dans l’hémisphère Sud subtropical"], ["Méridien 90° est", "à l’est du méridien de Greenwich"]
+      ]
+    };
+
+    const historyFacts = {
+      senegalFigures: [
+        ["Lat Dior", "damel du Cayor"], ["Aline Sitoé Diatta", "figure de résistance de la Casamance"], ["Blaise Diagne", "député élu en 1914"], ["Cheikh Ahmadou Bamba", "fondateur de la confrérie mouride"], ["El Hadj Malick Sy", "guide religieux tidiane"], ["Léopold Sédar Senghor", "premier président du Sénégal indépendant"], ["Maba Diakhou Bâ", "chef religieux et figure de résistance"], ["Ndaté Yalla Mbodj", "linguère du Waalo"], ["Amadou Lamine Guèye", "homme politique et juriste sénégalais"], ["Mamadou Dia", "président du Conseil du Sénégal indépendant"]
+      ],
+      senegalEvents: [
+        ["Indépendance du Sénégal", "1960"], ["Élection de Blaise Diagne comme député", "1914"], ["Création de l’AOF", "1895"], ["Fondation de la Confédération de Sénégambie", "1982"], ["Dissolution de la Confédération de Sénégambie", "1989"], ["Inscription de l’île de Gorée à l’UNESCO", "1978"], ["Publication de « Nations nègres et culture »", "1954"], ["Sortie de « Borom Sarret »", "1963"], ["Création de l’Université de Dakar", "1957"], ["Fondation de la ville de Touba", "1887"]
+      ],
+      africanEvents: [
+        ["Fondation de l’Organisation de l’unité africaine", "1963"], ["Indépendance du Ghana", "1957"], ["Indépendance de l’Algérie", "1962"], ["Indépendance du Nigeria", "1960"], ["Indépendance du Kenya", "1963"], ["Indépendance du Mozambique", "1975"], ["Indépendance de la Namibie", "1990"], ["Premier Congrès des écrivains et artistes noirs", "1956"], ["Création de l’Union africaine", "2002"], ["Indépendance de la Guinée", "1958"]
+      ],
+      senegalAuthors: [
+        ["Mariama Bâ", "« Une si longue lettre »"], ["Ousmane Sembène", "« Les Bouts de bois de Dieu »"], ["Cheikh Hamidou Kane", "« L’Aventure ambiguë »"], ["Aminata Sow Fall", "« La Grève des bàttu »"], ["Fatou Diome", "« Le Ventre de l’Atlantique »"], ["Ken Bugul", "« Le Baobab fou »"], ["Léopold Sédar Senghor", "« Chants d’ombre »"], ["Boubacar Boris Diop", "« Murambi, le livre des ossements »"], ["Birago Diop", "« Les Contes d’Amadou Koumba »"], ["Fama Diagne Sène", "« Le Dieu qui aimait les hommes »"]
+      ],
+      westAfricanKingdoms: [
+        ["Lat Dior", "Cayor"], ["Damel Amary Ngoné Sobel Fall", "Cayor"], ["Buurba Jolof Lele Fouli Fak Ndiaye", "Djolof"], ["Maba Diakhou Bâ", "royaume du Rip"], ["Koli Tenguella", "Fouta-Toro"], ["Ndaté Yalla Mbodj", "Waalo"], ["Alboury Ndiaye", "Djolof"], ["Maad a Sinig Kumba Ndoffène Famak", "Sine"], ["Samba Laobé Fall", "Cayor"], ["Demba War Sall", "Baol"]
+      ],
+      africanAuthors: [
+        ["Chinua Achebe", "« Le Monde s’effondre »"], ["Ngũgĩ wa Thiong’o", "« Pétales de sang »"], ["Ayi Kwei Armah", "« Les Guérisseurs »"], ["Wole Soyinka", "« Le Lion et la Perle »"], ["Mongo Beti", "« Le Pauvre Christ de Bomba »"], ["Camara Laye", "« L’Enfant noir »"], ["Ahmadou Kourouma", "« Les Soleils des indépendances »"], ["Tayeb Salih", "« Saison de la migration vers le nord »"], ["Naguib Mahfouz", "« Impasse des deux palais »"], ["Boubacar Boris Diop", "« Le Cavalier et son ombre »"]
+      ],
+      historicCities: [
+        ["Saint-Louis", "ancienne capitale de l’Afrique-Occidentale française"], ["Gorée", "île historique au large de Dakar"], ["Touba", "ville fondée par Cheikh Ahmadou Bamba"], ["Kédougou", "région du pays Bassari"], ["Djenné", "ville historique du Mali"], ["Tombouctou", "centre historique de manuscrits au Mali"], ["Kumasi", "ancienne capitale du royaume ashanti"], ["Lalibela", "site d’églises rupestres en Éthiopie"], ["Marrakech", "ancienne capitale impériale du Maroc"], ["Zanzibar", "centre historique swahili en Tanzanie"]
+      ],
+      africanOrganizations: [
+        ["Organisation de l’unité africaine", "1963"], ["Communauté économique des États de l’Afrique de l’Ouest", "1975"], ["Union africaine", "2002"], ["Union du Maghreb arabe", "1989"], ["Autorité du bassin du Niger", "1964"], ["Organisation internationale de la Francophonie", "1970"], ["Communauté de développement de l’Afrique australe", "1992"], ["Banque africaine de développement", "1964"], ["Commission du bassin du lac Tchad", "1964"], ["Organisation africaine de la propriété intellectuelle", "1977"]
+      ],
+      africanIndependence: [
+        ["Ghana", "1957"], ["Guinée", "1958"], ["Sénégal", "1960"], ["Nigeria", "1960"], ["Sierra Leone", "1961"], ["Algérie", "1962"], ["Kenya", "1963"], ["Zambie", "1964"], ["Mozambique", "1975"], ["Namibie", "1990"]
+      ],
+      historicWorks: [
+        ["« Nations nègres et culture »", "Cheikh Anta Diop"], ["« Une si longue lettre »", "Mariama Bâ"], ["« L’Aventure ambiguë »", "Cheikh Hamidou Kane"], ["« Les Bouts de bois de Dieu »", "Ousmane Sembène"], ["« Chants d’ombre »", "Léopold Sédar Senghor"], ["« La Grève des bàttu »", "Aminata Sow Fall"], ["« Le Baobab fou »", "Ken Bugul"], ["« Murambi, le livre des ossements »", "Boubacar Boris Diop"], ["« Le Ventre de l’Atlantique »", "Fatou Diome"], ["« Les Contes d’Amadou Koumba »", "Birago Diop"]
+      ],
+      precolonialStates: [
+        ["Cayor", "Lat Dior"], ["Waalo", "Ndaté Yalla Mbodj"], ["Djolof", "Alboury Ndiaye"], ["Sine", "Maad a Sinig Kumba Ndoffène Famak"], ["Fouta-Toro", "Koli Tenguella"], ["royaume ashanti", "Osei Tutu"], ["royaume du Buganda", "Mutesa I"], ["royaume du Dahomey", "Ghézo"], ["empire du Mali", "Mansa Moussa"], ["empire songhaï", "Askia Mohammed"]
+      ],
+      historicalTerms: [
+        ["Damèl", "titre de souverain du Cayor"], ["Linguère", "titre de reine ou de princesse dans plusieurs royaumes wolof"], ["Buurba", "titre du souverain du Djolof"], ["AOF", "fédération de colonies françaises en Afrique de l’Ouest"], ["Négritude", "mouvement littéraire et politique noir francophone"], ["Sénégambie", "nom d’une confédération entre le Sénégal et la Gambie"], ["Mouridisme", "confrérie musulmane fondée par Ahmadou Bamba"], ["Waalo", "ancien royaume de la vallée du fleuve Sénégal"], ["Cayor", "ancien royaume wolof de l’ouest du Sénégal"], ["Fouta-Toro", "ancien État de la moyenne vallée du fleuve Sénégal"]
+      ]
+    };
+
+    const cultureFacts = {
+      literaryDevices: [
+        ["Oxymore", "association de deux termes contradictoires"], ["Anaphore", "répétition au début de plusieurs propositions"], ["Chiasme", "disposition croisée de groupes de mots"], ["Antithèse", "opposition de deux idées"], ["Litote", "expression atténuée qui suggère davantage"], ["Hyperbole", "exagération destinée à frapper"], ["Métonymie", "désignation par un terme lié à la réalité"], ["Périphrase", "expression qui remplace un mot par une description"], ["Assonance", "répétition d’un son vocalique"], ["Allitération", "répétition d’un son consonantique"]
+      ],
+      literaryWorks: [
+        ["« Une si longue lettre »", "roman épistolaire"], ["« L’Aventure ambiguë »", "roman initiatique"], ["« Chants d’ombre »", "recueil de poésie"], ["« Les Bouts de bois de Dieu »", "roman social"], ["« Le Ventre de l’Atlantique »", "roman contemporain"], ["« Antigone »", "tragédie"], ["« Germinal »", "roman naturaliste"], ["« Candide »", "conte philosophique"], ["« Les Fleurs du mal »", "recueil de poésie"], ["« Le Cid »", "tragicomédie"]
+      ],
+      grammarTerms: [
+        ["Subjonctif", "mode souvent employé après « bien que »"], ["Plus-que-parfait", "temps formé avec l’imparfait de l’auxiliaire et le participe passé"], ["Proposition relative", "subordonnée introduite notamment par un pronom relatif"], ["Complément d’objet direct", "complément sans préposition après le verbe"], ["Participe présent", "forme verbale souvent terminée par -ant"], ["Voix passive", "construction où le sujet subit l’action"], ["Apposition", "groupe nominal qui précise un autre nom"], ["Conjonction de subordination", "mot qui introduit une proposition subordonnée"], ["Gérondif", "forme construite avec « en » et un participe présent"], ["Mode impératif", "mode utilisé notamment pour donner un ordre"]
+      ],
+      rhetoricTerms: [
+        ["Concession", "reconnaissance partielle d’un argument adverse"], ["Thèse", "position défendue dans une argumentation"], ["Antithèse", "mise en opposition de deux idées"], ["Argument", "raison avancée pour soutenir une thèse"], ["Exemple", "cas concret qui illustre une idée"], ["Connecteur logique", "mot qui organise le raisonnement"], ["Connotation", "valeur affective ou culturelle d’un mot"], ["Registre", "ton et effet recherchés dans un texte"], ["Incipit", "début d’un récit"], ["Dénouement", "partie qui résout l’intrigue"]
+      ]
+    };
+
+    const digitalFacts = {
+      webTerms: [
+        ["DNS", "associe des noms de domaine à des adresses IP"], ["URL", "adresse d’une ressource sur le Web"], ["HTTPS", "protocole web avec chiffrement de la connexion"], ["HTTP", "protocole de transfert des pages web"], ["API", "interface permettant à des logiciels d’échanger"], ["HTML", "langage de balisage qui structure une page web"], ["CSS", "langage qui décrit la présentation d’une page web"], ["JavaScript", "langage souvent utilisé pour rendre les pages interactives"], ["JSON", "format textuel d’échange de données structuré"], ["Cookie", "petite donnée enregistrée par un site dans le navigateur"]
+      ],
+      securityTerms: [
+        ["Hameçonnage", "tentative trompeuse de voler des informations"], ["Authentification à deux facteurs", "vérification avec deux preuves distinctes"], ["Chiffrement symétrique", "chiffrement et déchiffrement avec la même clé secrète"], ["Chiffrement asymétrique", "système utilisant une clé publique et une clé privée"], ["Hachage", "transformation à sens unique produisant un condensé"], ["Pare-feu", "filtre le trafic réseau selon des règles"], ["Gestionnaire de mots de passe", "outil qui conserve des identifiants de façon protégée"], ["Sauvegarde", "copie permettant de restaurer des données"], ["Rançongiciel", "logiciel malveillant qui bloque des données contre rançon"], ["Mise à jour de sécurité", "correctif qui réduit des vulnérabilités connues"]
+      ],
+      programmingTerms: [
+        ["Variable", "nom associé à une valeur utilisée par un programme"], ["Boucle", "structure qui répète des instructions"], ["Fonction", "bloc réutilisable qui réalise une tâche"], ["Tableau", "structure qui regroupe plusieurs valeurs ordonnées"], ["Booléen", "type logique à deux valeurs possibles"], ["Compilateur", "outil qui traduit du code source en une autre forme exécutable"], ["Débogueur", "outil qui aide à examiner l’exécution d’un programme"], ["Dépôt Git", "espace où l’on suit l’historique des versions d’un projet"], ["Branche Git", "ligne de développement indépendante dans un dépôt"], ["Clé primaire", "champ qui identifie chaque ligne d’une table"]
+      ],
+      networkTerms: [
+        ["IPv4", "format d’adresse IP de 32 bits"], ["IPv6", "format d’adresse IP de 128 bits"], ["TCP", "protocole de transport fiable orienté connexion"], ["UDP", "protocole de transport sans connexion"], ["Routeur", "équipement qui achemine des paquets entre réseaux"], ["Serveur", "ordinateur ou programme qui fournit un service"], ["Client", "programme qui demande un service à un serveur"], ["Bande passante", "capacité de transfert de données d’une liaison"], ["Latence", "délai de transmission entre deux points"], ["Paquet", "unité de données transmise sur un réseau"]
+      ]
+    };
+
+    const englishFacts = {
+      vocabulary: [
+        ["although", "bien que"], ["throughout", "tout au long de"], ["evidence", "preuve"], ["achieve", "accomplir"], ["reliable", "fiable"], ["borrow", "emprunter"], ["lend", "prêter"], ["require", "nécessiter"], ["improve", "améliorer"], ["despite", "malgré"]
+      ],
+      irregularVerbs: [
+        ["arise", "arose", "arisen"], ["choose", "chose", "chosen"], ["deal", "dealt", "dealt"], ["freeze", "froze", "frozen"], ["hide", "hid", "hidden"], ["seek", "sought", "sought"], ["shake", "shook", "shaken"], ["sweep", "swept", "swept"], ["tear", "tore", "torn"], ["withdraw", "withdrew", "withdrawn"]
+      ],
+      grammar: [
+        ["although", "concession"], ["unless", "condition négative"], ["whereas", "opposition ou contraste"], ["therefore", "conséquence"], ["meanwhile", "simultanéité"], ["whom", "pronom relatif objet pour une personne"], ["whose", "pronom ou déterminant de possession"], ["neither", "déterminant négatif souvent suivi de « nor »"], ["few", "quantifieur avec un nom dénombrable pluriel"], ["little", "quantifieur avec un nom indénombrable"]
+      ]
+    };
+
+    const historyWorkOptions = historyFacts.senegalAuthors.map(([, work]) => work);
+    const cultureTermOptions = cultureFacts.literaryDevices.map(([term]) => term);
+
+    function numberDistractors(answer) {
+      return [answer + 1, answer - 1, answer + 3];
+    }
+
+    function factOptions(items, answer) {
+      return items.filter((item) => item !== answer).slice(0, 3);
+    }
+
+    function verbDistractors(verb, past, participle, answer) {
+      return [...new Set([past, participle, verb, `${verb}ed`, `${verb}s`, `will ${verb}`])]
+        .filter((option) => option !== answer)
+        .slice(0, 3);
+    }
+
+    function pairFactory(records, category, promptFor, answerIndex = 1, choiceIndex = 1) {
+      return (n) => {
+        const record = records[n - 1];
+        const answer = record[answerIndex];
+        return variantQuestion(category, promptFor(record), answer, factOptions(records.map((item) => item[choiceIndex]), answer), `Réponse : ${answer}.`);
+      };
+    }
+
+    function capitalFactory(records) {
+      return (n) => {
+        const [country, capital] = records[n - 1];
+        const prompt = country === "Bolivie"
+          ? "Quelle est la capitale constitutionnelle de la Bolivie ?"
+          : `Quelle est la capitale officielle du pays « ${country} » ?`;
+        return variantQuestion("Géographie · Capitales", prompt, capital, factOptions(records.map(([, city]) => city), capital), `${capital} est la capitale${country === "Bolivie" ? " constitutionnelle de la Bolivie" : ` officielle du pays « ${country} »`}.`);
+      };
+    }
+
+    const questionFactories = {
+      maths: {
+        basic: [
+          (n) => { const a = n + 2; const b = n + 7; const answer = a * b; return variantQuestion("Maths · Calcul", `Combien font ${a} × ${b} ?`, answer, numberDistractors(answer), `On multiplie ${a} par ${b} pour obtenir ${answer}.`); },
+          (n) => { const percent = n * 5; const amount = (n + 10) * 100; const answer = amount * percent / 100; return variantQuestion("Maths · Pourcentages", `Quel montant représente ${percent} % de ${amount} ?`, answer, numberDistractors(answer), `${percent} % de ${amount} se calcule par ${amount} × ${percent}/100.`); },
+          (n) => { const a = n + 1; const b = 2 * n + 3; const x = n + 4; const c = a * x + b; return variantQuestion("Maths · Équations", `Résous ${a}x + ${b} = ${c}.`, `x = ${x}`, [`x = ${x + 1}`, `x = ${x - 1}`, `x = ${c}`], `En isolant x, on obtient (${c} − ${b})/${a} = ${x}.`); },
+          (n) => { const first = 2 * n; const step = n + 1; const answer = first + 3 * step; return variantQuestion("Maths · Suites", `Dans la suite ${first}, ${first + step}, ${first + 2 * step}, quel est le terme suivant ?`, answer, numberDistractors(answer), `La suite augmente de ${step} à chaque étape.`); }
+        ],
+        medium: [
+          (n) => { const values = [n, 2 * n + 4, 3 * n + 8]; const answer = 2 * n + 4; return variantQuestion("Maths · Moyenne", `Quelle est la moyenne de ${values.join(", ")} ?`, answer, numberDistractors(answer), `La somme des trois valeurs divisée par 3 donne ${answer}.`); },
+          (n) => { const length = n + 3; const width = n + 5; const answer = length * width; return variantQuestion("Maths · Géométrie", `Quelle est l’aire d’un rectangle de ${length} cm sur ${width} cm ?`, `${answer} cm²`, [`${2 * (length + width)} cm²`, `${answer + length} cm²`, `${answer - width} cm²`], `L’aire d’un rectangle vaut longueur × largeur : ${length} × ${width} = ${answer} cm².`); },
+          (n) => { const first = 3 * n; const second = 6 * n; return variantQuestion("Maths · Proportions", `Quelle forme simplifiée correspond au rapport ${first}:${second} ?`, "1:2", ["2:1", "1:3", "3:2"], `On divise les deux termes par ${first} pour obtenir 1:2.`); },
+          (n) => { const a = n + 1; const b = n + 4; const sum = a + b; const product = a * b; return variantQuestion("Maths · Polynômes", `Quelles sont les racines de x² − ${sum}x + ${product} = 0 ?`, `${a} et ${b}`, [`${a + 1} et ${b + 1}`, `${a} et ${b + 2}`, `−${a} et −${b}`], `Le trinôme se factorise en (x − ${a})(x − ${b}).`); },
+          (n) => { const favorable = n; const total = 2 * n + 1; return variantQuestion("Maths · Probabilités", `Une expérience a ${total} issues équiprobables, dont ${favorable} favorables. Quelle est la probabilité recherchée ?`, `${favorable}/${total}`, [`${favorable + 1}/${total}`, `${total}/${favorable}`, `${favorable}/${total + 1}`], `La probabilité est le nombre d’issues favorables divisé par le nombre total d’issues.`); }
+        ],
+        expert: [
+          (n) => { const answer = 3 * n + 4; return variantQuestion("Maths · Analyse · Expert", `Si f(x) = ${n + 1}x² − ${n}x, combien vaut f′(2) ?`, answer, numberDistractors(answer), `f′(x) = ${2 * (n + 1)}x − ${n}, donc f′(2) = ${answer}.`); },
+          (n) => { const answer = (n + 1) * (n + 4) - 6; return variantQuestion("Maths · Matrices · Expert", `Quel est le déterminant de [[${n + 1}, 1], [6, ${n + 4}]] ?`, answer, numberDistractors(answer), `Le déterminant vaut ${n + 1} × ${n + 4} − 6.`); },
+          (n) => { const items = n + 2; const answer = items * (items - 1) / 2; return variantQuestion("Maths · Combinatoire · Expert", `Combien de paires différentes peut-on former avec ${items} personnes ?`, answer, [answer + 1, answer - 1, items * items], `Le nombre de paires est le nombre de combinaisons de 2 personnes : ${items} × ${items - 1}/2 = ${answer}.`); },
+          (n) => { const principal = 1000 + 100 * n; const rate = 2 + n; const amount = (principal * (1 + rate / 100) ** 2).toFixed(2); return variantQuestion("Maths · Intérêts composés · Expert", `Quel capital obtient-on après 2 ans à ${rate} % composés par an sur ${principal} ?`, amount, [String((principal * (1 + rate / 100)).toFixed(2)), String((principal * (1 + rate / 100) ** 3).toFixed(2)), String((principal + 2 * rate).toFixed(2))], `Le calcul est ${principal} × (1 + ${rate}/100)² = ${amount}.`); }
+        ]
+      },
+      science: {
+        basic: [
+          (n) => { const time = n + 2; const speed = n + 4; const distance = time * speed; return variantQuestion("Sciences · Physique", `Un mobile parcourt ${distance} km en ${time} h. Quelle est sa vitesse moyenne ?`, `${speed} km/h`, [`${speed + 1} km/h`, `${speed - 1} km/h`, `${distance} km/h`], `La vitesse moyenne est distance ÷ temps : ${distance} ÷ ${time} = ${speed} km/h.`); },
+          (n) => { const volume = n + 3; const density = n + 2; const mass = volume * density; return variantQuestion("Sciences · Matière", `Un objet a une masse de ${mass} g et un volume de ${volume} cm³. Quelle est sa masse volumique ?`, `${density} g/cm³`, [`${density + 1} g/cm³`, `${density - 1} g/cm³`, `${density + 2} g/cm³`], `La masse volumique vaut masse ÷ volume : ${mass} ÷ ${volume} = ${density} g/cm³.`); },
+          (n) => { const celsius = 5 * n; const fahrenheit = 9 * n + 32; return variantQuestion("Sciences · Température", `À combien de degrés Fahrenheit correspondent ${celsius} °C ?`, `${fahrenheit} °F`, [`${fahrenheit + 10} °F`, `${fahrenheit - 10} °F`, `${celsius + 32} °F`], `On utilise F = 9C/5 + 32 ; pour ${celsius} °C, cela donne ${fahrenheit} °F.`); },
+          (n) => { const time = n + 3; const power = n + 4; const energy = time * power; return variantQuestion("Sciences · Énergie", `Un appareil consomme ${energy} J en ${time} s. Quelle est sa puissance moyenne ?`, `${power} W`, [`${power + 1} W`, `${energy} W`, `${time} W`], `La puissance est l’énergie divisée par le temps : ${energy} ÷ ${time} = ${power} W.`); }
+        ],
+        medium: [
+          (n) => { const resistance = n + 2; const current = n + 1; const voltage = resistance * current; return variantQuestion("Sciences · Électricité", `Une résistance de ${resistance} Ω est traversée par ${current} A. Quelle tension mesure-t-on ?`, `${voltage} V`, [`${voltage + 2} V`, `${voltage - 2} V`, `${resistance + current} V`], `La loi d’Ohm donne U = R × I, soit ${resistance} × ${current} = ${voltage} V.`); },
+          (n) => { const mass = n + 1; const acceleration = n + 3; const force = mass * acceleration; return variantQuestion("Sciences · Mécanique", `Quelle force nette accélère une masse de ${mass} kg à ${acceleration} m/s² ?`, `${force} N`, [`${force + 3} N`, `${force - 3} N`, `${mass + acceleration} N`], `La deuxième loi de Newton donne F = m × a = ${mass} × ${acceleration} = ${force} N.`); },
+          (n) => { const mass = 2 * (n + 1); const speed = n + 2; const energy = (mass * speed * speed) / 2; return variantQuestion("Sciences · Énergie cinétique", `Quelle est l’énergie cinétique d’un objet de ${mass} kg allant à ${speed} m/s ?`, `${energy} J`, [`${energy + speed} J`, `${mass * speed} J`, `${energy - mass} J`], `Eₖ = ½mv² : ½ × ${mass} × ${speed}² = ${energy} J.`); },
+          (n) => { const frequency = 10 * (n + 1); const periodMs = 1000 / frequency; return variantQuestion("Sciences · Ondes", `Quelle période correspond à une fréquence de ${frequency} Hz ?`, `${periodMs.toFixed(2)} ms`, [`${(periodMs * 10).toFixed(2)} ms`, `${(periodMs / 10).toFixed(2)} ms`, `${frequency} ms`], `La période T = 1/f. En millisecondes, 1000/${frequency} = ${periodMs.toFixed(2)} ms.`); },
+          (n) => { const wavelength = n + 2; const frequency = 300 / wavelength; return variantQuestion("Sciences · Ondes", `Une onde se déplace à 300 m/s et sa longueur d’onde vaut ${wavelength} m. Quelle est sa fréquence ?`, `${frequency.toFixed(2)} Hz`, [`${(frequency + 10).toFixed(2)} Hz`, `${wavelength} Hz`, `${(frequency / 2).toFixed(2)} Hz`], `La relation v = λf donne f = v/λ = 300/${wavelength} = ${frequency.toFixed(2)} Hz.`); }
+        ],
+        expert: [
+          (n) => { const factor = 10 ** n; return variantQuestion("Sciences · Chimie · Expert", `Une solution passe de pH ${n + 5} à pH 5. Par combien la concentration en ions H⁺ est-elle multipliée ?`, `${factor}`, [`${factor * 10}`, `${factor / 100}`, `${factor + 1}`], `Chaque unité de pH représente un facteur 10 ; une baisse de ${n} unités multiplie la concentration par 10^${n}.`); },
+          (n) => { const particles = (n / 10 * 6.022).toFixed(3); return variantQuestion("Sciences · Chimie · Expert", `Combien de particules contient ${n / 10} mol, en unités de 10²³ particules ?`, `${particles} × 10²³`, [`${(particles * 10).toFixed(3)} × 10²³`, `${(particles / 10).toFixed(3)} × 10²³`, `${n} × 10²³`], `On multiplie la quantité de matière par la constante d’Avogadro : ${n / 10} × 6,022 × 10²³.`); },
+          (n) => { const initial = 100 * 2 ** n; return variantQuestion("Sciences · Radioactivité · Expert", `Un isotope de ${initial} mg a une demi-vie d’une heure. Quelle masse reste après ${n} ${n === 1 ? "heure" : "heures"} ?`, "100 mg", ["50 mg", "200 mg", "400 mg"], `Après ${n} demi-vies, la masse est divisée par 2^${n} : ${initial}/2^${n} = 100 mg.`); },
+          (n) => { const p = n / 20; const probability = 2 * p * (1 - p); const percent = (probability * 100).toFixed(1); return variantQuestion("Sciences · Génétique · Expert", `Dans Hardy-Weinberg, si p = ${p.toFixed(2)} et q = ${(1 - p).toFixed(2)}, quelle proportion est hétérozygote (2pq) ?`, `${percent} %`, [`${(probability * 50).toFixed(1)} %`, `${(probability * 100 + 10).toFixed(1)} %`, `${(probability * 100 - 10).toFixed(1)} %`], `La fréquence des hétérozygotes est 2pq = 2 × ${p.toFixed(2)} × ${(1 - p).toFixed(2)} = ${percent} %.`); }
+        ]
+      },
+      economics: {
+        basic: [
+          (n) => { const income = 50000 + n * 10000; const expenses = 30000 + n * 5000; const balance = income - expenses; return variantQuestion("Budget · Calcul", `Avec ${income} FCFA de revenus et ${expenses} FCFA de dépenses, quel est le solde ?`, `${balance} FCFA`, [`${income + expenses} FCFA`, `${expenses - income} FCFA`, `${balance + 5000} FCFA`], `Le solde est revenus − dépenses : ${income} − ${expenses} = ${balance} FCFA.`); },
+          (n) => { const amount = 10000 * n; const percent = 5 + n; const discount = amount * percent / 100; return variantQuestion("Budget · Réductions", `Une remise de ${percent} % est appliquée à ${amount} FCFA. Quel est le montant de la remise ?`, `${discount} FCFA`, [`${amount - discount} FCFA`, `${discount + 1000} FCFA`, `${amount * percent} FCFA`], `${amount} × ${percent}/100 = ${discount} FCFA de remise.`); },
+          (n) => { const income = 80000 + 5000 * n; const fixed = 40000 + 2000 * n; const variable = 10000 + 1000 * n; const savings = income - fixed - variable; return variantQuestion("Budget · Épargne", `Sur ${income} FCFA de revenus, après ${fixed} FCFA de charges fixes et ${variable} FCFA de dépenses variables, combien reste-t-il ?`, `${savings} FCFA`, [`${income - fixed} FCFA`, `${fixed + variable} FCFA`, `${savings + 5000} FCFA`], `Le reste est ${income} − ${fixed} − ${variable} = ${savings} FCFA.`); },
+          (n) => { const units = n + 2; const unitPrice = 750 * n; const total = units * unitPrice; return variantQuestion("Économie · Prix unitaires", `${units} cahiers coûtent ${total} FCFA. Quel est le prix d’un cahier ?`, `${unitPrice} FCFA`, [`${total} FCFA`, `${unitPrice + 750} FCFA`, `${unitPrice - 750} FCFA`], `Le prix unitaire est le total divisé par la quantité : ${total} ÷ ${units} = ${unitPrice} FCFA.`); }
+        ],
+        medium: [
+          (n) => { const principal = n * 10000; const rate = n + 3; const interest = principal * rate / 100; return variantQuestion("Économie · Intérêt simple", `Quel intérêt simple produit ${principal} FCFA placés un an à ${rate} % ?`, `${interest} FCFA`, [`${principal + interest} FCFA`, `${interest + principal / 10} FCFA`, `${principal * rate} FCFA`], `L’intérêt simple vaut capital × taux × durée : ${principal} × ${rate}/100 = ${interest} FCFA.`); },
+          (n) => { const unitCost = 500 + n * 100; const units = n + 3; const revenue = unitCost * units; return variantQuestion("Économie · Chiffre d’affaires", `Un produit vendu ${unitCost} FCFA l’unité est écoulé à ${units} exemplaires. Quel est le chiffre d’affaires ?`, `${revenue} FCFA`, [`${revenue + unitCost} FCFA`, `${revenue - unitCost} FCFA`, `${revenue + units} FCFA`], `Le chiffre d’affaires est prix × quantité : ${unitCost} × ${units} = ${revenue} FCFA.`); },
+          (n) => { const cost = 20000 + 2000 * n; const revenue = cost + 5000 * n; const profit = revenue - cost; return variantQuestion("Économie · Marge", `Une activité dépense ${cost} FCFA et encaisse ${revenue} FCFA. Quel est son bénéfice ?`, `${profit} FCFA`, [`${profit + 1000} FCFA`, `${cost} FCFA`, `${revenue + 1000} FCFA`], `Le bénéfice est recettes − coûts : ${revenue} − ${cost} = ${profit} FCFA.`); },
+          (n) => { const fixed = 10000 * n; const margin = 1000 * (n + 2); const units = Math.ceil(fixed / margin); return variantQuestion("Économie · Seuil de rentabilité", `Avec ${fixed} FCFA de coûts fixes et ${margin} FCFA de marge par unité, combien d’unités faut-il vendre pour couvrir les coûts ?`, `${units} unités`, [`${units + 1} unités`, `${units - 1} unités`, `${units + 3} unités`], `Le seuil est le nombre entier supérieur de ${fixed} ÷ ${margin}, soit ${units} unités.`); },
+          (n) => { const priceChange = 5 * n; const quantityChange = -10 * n; const elasticity = quantityChange / priceChange; return variantQuestion("Économie · Élasticité", `Le prix augmente de ${priceChange} % et la quantité demandée baisse de ${Math.abs(quantityChange)} %. Quelle est l’élasticité-prix ?`, `${elasticity.toFixed(1)}`, [`${Math.abs(elasticity).toFixed(1)}`, `${(elasticity / 2).toFixed(1)}`, `${(elasticity - 1).toFixed(1)}`], `L’élasticité est variation de quantité ÷ variation du prix : ${quantityChange} ÷ ${priceChange} = ${elasticity}.`); }
+        ],
+        expert: [
+          (n) => { const nominal = 2 * n + 3; const inflation = n + 5; const real = nominal - inflation; return variantQuestion("Économie · Taux réel · Expert", `Avec un taux nominal de ${nominal} % et une inflation de ${inflation} %, quel est le taux réel approximatif ?`, `${real} %`, [`${nominal + inflation} %`, `${nominal + inflation + 1} %`, `${real + 5} %`], `L’approximation du taux réel est le taux nominal moins l’inflation : ${nominal} − ${inflation} = ${real} %.`); },
+          (n) => { const principal = 10000 * n; const rate = n + 4; const amount = (principal * (1 + rate / 100) ** 2).toFixed(2); return variantQuestion("Économie · Capitalisation · Expert", `Quel montant obtient-on après deux ans à ${rate} % composés sur ${principal} FCFA ?`, `${amount} FCFA`, [`${(principal * (1 + rate / 100)).toFixed(2)} FCFA`, `${(principal * (1 + rate / 100) ** 3).toFixed(2)} FCFA`, `${(principal + 2 * rate).toFixed(2)} FCFA`], `Le montant final est ${principal} × (1 + ${rate}/100)² = ${amount} FCFA.`); },
+          (n) => { const fixed = 25000 * n; const price = 1000 * (n + 3); const variable = 400 * (n + 1); const margin = price - variable; const units = Math.ceil(fixed / margin); return variantQuestion("Économie · Analyse · Expert", `Avec ${fixed} FCFA de coûts fixes, un prix de ${price} FCFA et un coût variable unitaire de ${variable} FCFA, combien d’unités faut-il vendre au minimum pour atteindre l’équilibre ?`, `${units} unités`, [`${units + 2} unités`, `${units - 2} unités`, `${units * 2} unités`], `La marge unitaire est ${price} − ${variable} = ${margin} FCFA ; ${fixed}/${margin} arrondi au supérieur donne ${units}.`); },
+          (n) => { const demandDrop = 2 * n; const priceRise = n; const elasticity = -demandDrop / priceRise; return variantQuestion("Économie · Élasticité · Expert", `Le prix d’un service augmente de ${priceRise} % et sa demande baisse de ${demandDrop} %. Quelle est son élasticité-prix ?`, `${elasticity.toFixed(1)}`, [`${Math.abs(elasticity).toFixed(1)}`, `${(elasticity / 2).toFixed(1)}`, `${(elasticity - 1).toFixed(1)}`], `L’élasticité est −${demandDrop}/${priceRise} = ${elasticity.toFixed(1)}.`); }
+        ]
+      },
+      geography: {
+        basic: [
+          capitalFactory(geographyFacts.africaCapitals),
+          capitalFactory(geographyFacts.asiaCapitals),
+          capitalFactory(geographyFacts.europeCapitals),
+          capitalFactory(geographyFacts.americasCapitals)
+        ],
+        medium: [
+          pairFactory(geographyFacts.rivers, "Géographie · Fleuves", ([river]) => `Dans quelle grande région se trouve le fleuve ${river} ?`, 1, 1),
+          pairFactory(geographyFacts.straits, "Géographie · Détroits", ([strait]) => `Quelles eaux le détroit de ${strait} relie-t-il ?`, 1, 1),
+          pairFactory(geographyFacts.mountains, "Géographie · Relief", ([mountain]) => `Dans quel pays ou massif se trouve ${mountain} ?`, 1, 1),
+          pairFactory(geographyFacts.islands, "Géographie · Îles", ([island]) => `Dans quelle région se trouve l’île de ${island} ?`, 1, 1),
+          pairFactory(geographyFacts.tectonic, "Géographie · Tectonique", ([place]) => `À quel phénomène tectonique associe-t-on ${place} ?`, 1, 1)
+        ],
+        expert: [
+          pairFactory(geographyFacts.climate, "Géographie · Climats · Expert", ([climate]) => `Quelle description correspond au climat ${climate.toLowerCase()} ?`, 1, 1),
+          pairFactory(geographyFacts.geographicLines, "Géographie · Repères · Expert", ([line]) => `À quelle position se situe ${line} ?`, 1, 1),
+          pairFactory(geographyFacts.tectonic, "Géographie · Tectonique · Expert", ([place]) => `Quelle configuration tectonique explique ${place} ?`, 1, 1),
+          pairFactory(geographyFacts.mountains, "Géographie · Relief · Expert", ([mountain]) => `Où se trouve ${mountain} ?`, 1, 1)
+        ]
+      },
+      "senegal-history": {
+        basic: [
+          pairFactory(historyFacts.senegalFigures, "Histoire du Sénégal · Figures", ([person]) => `Qui était ${person} ?`, 1, 1),
+          ...[0, 1, 2, 3].map((offset) => (n) => {
+            const [event, year] = historyFacts.senegalEvents[(n - 1 + offset * 3) % historyFacts.senegalEvents.length];
+            const prompts = [`En quelle année a eu lieu : ${event} ?`, `À quelle date historique associe-t-on ${event} ?`, `Quelle année marque ${event} ?`, `Quel est le repère chronologique pour ${event} ?`];
+            return variantQuestion("Histoire · Dates", prompts[offset], year, [`${Number(year) - 1}`, `${Number(year) + 1}`, `${Number(year) - 10}`], `${event} a eu lieu en ${year}.`);
+          })
+        ],
+        medium: [
+          (n) => {
+            const first = historyFacts.senegalEvents[n - 1];
+            const second = historyFacts.senegalEvents[(n + 3) % historyFacts.senegalEvents.length];
+            const interval = Math.abs(Number(first[1]) - Number(second[1]));
+            return variantQuestion("Histoire · Chronologie", `Combien d’années séparent ${first[0]} et ${second[0]} ?`, interval, [interval + 1, interval + 5, Math.max(0, interval - 1)], `L’écart entre ${first[1]} et ${second[1]} est de ${interval} ans.`);
+          },
+          pairFactory(historyFacts.africanAuthors, "Histoire africaine · Auteurs", ([, work]) => `Qui a écrit ${work} ?`, 0, 0),
+          pairFactory(historyFacts.historicCities, "Histoire africaine · Villes", ([city]) => `Quelle description correspond à ${city} ?`, 1, 1),
+          ...[0, 1].map((offset) => (n) => {
+            const [organization, year] = historyFacts.africanOrganizations[(n - 1 + offset * 4) % historyFacts.africanOrganizations.length];
+            const prompt = offset === 0 ? `En quelle année est créée ${organization} ?` : `À quelle date a été fondée ${organization} ?`;
+            return variantQuestion("Histoire africaine · Institutions", prompt, year, [`${Number(year) - 1}`, `${Number(year) + 1}`, `${Number(year) - 5}`], `${organization} est créée en ${year}.`);
+          })
+        ],
+        expert: [
+          pairFactory(historyFacts.precolonialStates, "Histoire · États précoloniaux · Expert", ([state]) => `Quel dirigeant est associé à ${state} ?`, 1, 1),
+          pairFactory(historyFacts.historicalTerms, "Histoire · Vocabulaire · Expert", ([term]) => `Que désigne « ${term} » dans l’histoire ouest-africaine ?`, 1, 1),
+          ...[0, 1].map((offset) => (n) => {
+            const [event, year] = historyFacts.senegalEvents[(n - 1 + offset * 3) % historyFacts.senegalEvents.length];
+            const prompt = offset === 0 ? `En quelle année : ${event} ?` : `Quel millésime correspond à cet événement : ${event} ?`;
+            return variantQuestion("Histoire du Sénégal · Dates · Expert", prompt, year, [`${Number(year) - 2}`, `${Number(year) + 2}`, `${Number(year) - 20}`], `${event} a eu lieu en ${year}.`);
+          })
+        ]
+      },
+      culture: {
+        basic: [
+          pairFactory(cultureFacts.literaryDevices, "Culture · Figures de style", ([, definition]) => `Quelle figure de style correspond à cette définition : ${definition} ?`, 0, 0),
+          pairFactory(cultureFacts.literaryWorks, "Culture · Littérature", ([work]) => `Quel est le genre de ${work} ?`, 1, 1),
+          pairFactory(cultureFacts.grammarTerms, "Culture · Grammaire", ([, definition]) => `Quelle notion grammaticale correspond à : ${definition} ?`, 0, 0),
+          pairFactory(cultureFacts.rhetoricTerms, "Culture · Argumentation", ([, definition]) => `Quelle notion d’argumentation correspond à : ${definition} ?`, 0, 0)
+        ],
+        medium: [
+          pairFactory(cultureFacts.literaryWorks, "Culture · Genres littéraires", ([work]) => `À quel genre appartient ${work} ?`, 1, 1),
+          pairFactory(cultureFacts.grammarTerms, "Culture · Grammaire", ([term]) => `Que désigne le terme « ${term} » ?`),
+          pairFactory(cultureFacts.rhetoricTerms, "Culture · Rhétorique", ([term]) => `Que signifie « ${term} » dans une argumentation ?`),
+          pairFactory(cultureFacts.literaryDevices, "Culture · Figures de style · Difficile", ([term]) => `Que décrit la figure de style « ${term} » ?`),
+          pairFactory(cultureFacts.literaryWorks, "Culture · Œuvres · Difficile", ([work]) => `Quel genre littéraire est associé à ${work} ?`, 1, 1)
+        ],
+        expert: [
+          pairFactory(cultureFacts.rhetoricTerms, "Culture · Rhétorique · Expert", ([, definition]) => `Quelle notion désigne ${definition} ?`, 0, 0),
+          pairFactory(cultureFacts.grammarTerms, "Culture · Grammaire · Expert", ([, definition]) => `Quelle notion grammaticale désigne ${definition} ?`, 0, 0),
+          pairFactory(cultureFacts.literaryDevices, "Culture · Figures de style · Expert", ([, definition]) => `Quelle figure de style désigne ${definition} ?`, 0, 0),
+          pairFactory(cultureFacts.literaryWorks, "Culture · Genres · Expert", ([work]) => `Quel genre littéraire caractérise ${work} ?`, 1, 1)
+        ]
+      },
+      digital: {
+        basic: [
+          pairFactory(digitalFacts.webTerms, "Numérique · Web", ([, definition]) => `Quelle notion correspond à : ${definition} ?`, 0, 0),
+          pairFactory(digitalFacts.programmingTerms, "Numérique · Programmation", ([term]) => `Que désigne « ${term} » ?`),
+          pairFactory(digitalFacts.networkTerms, "Numérique · Réseaux", ([, definition]) => `Quelle notion décrit : ${definition} ?`, 0, 0),
+          pairFactory(digitalFacts.securityTerms, "Numérique · Sécurité", ([, definition]) => `Quelle notion correspond à : ${definition} ?`, 0, 0)
+        ],
+        medium: [
+          pairFactory(digitalFacts.webTerms, "Numérique · Web", ([term]) => `Que signifie ou permet « ${term} » ?`),
+          pairFactory(digitalFacts.programmingTerms, "Numérique · Programmation", ([term]) => `Quelle définition correspond à « ${term} » ?`),
+          pairFactory(digitalFacts.networkTerms, "Numérique · Réseaux", ([term]) => `Que décrit « ${term} » ?`),
+          pairFactory(digitalFacts.securityTerms, "Numérique · Sécurité", ([term]) => `Que désigne « ${term} » ?`),
+          pairFactory(digitalFacts.webTerms, "Numérique · Web · Difficile", ([term]) => `Quelle définition correspond à « ${term} » ?`)
+        ],
+        expert: [
+          pairFactory(digitalFacts.securityTerms, "Numérique · Sécurité · Expert", ([, definition]) => `Quelle notion désigne ${definition} ?`, 0, 0),
+          pairFactory(digitalFacts.networkTerms, "Numérique · Réseaux · Expert", ([, definition]) => `Quelle notion désigne ${definition} ?`, 0, 0),
+          pairFactory(digitalFacts.programmingTerms, "Numérique · Programmation · Expert", ([, definition]) => `Quelle notion désigne ${definition} ?`, 0, 0),
+          pairFactory(digitalFacts.webTerms, "Numérique · Web · Expert", ([, definition]) => `Quelle notion désigne ${definition} ?`, 0, 0)
+        ]
+      },
+      english: {
+        basic: [
+          pairFactory(englishFacts.vocabulary, "Anglais · Vocabulaire", ([word]) => `Que signifie « ${word} » ?`),
+          ...[0, 1].map((form) => (n) => {
+            const [verb, past, participle] = englishFacts.irregularVerbs[n - 1];
+            const answer = form === 0 ? past : participle;
+            return variantQuestion("Anglais · Verbes irréguliers", form === 0 ? `Quel est le prétérit de « ${verb} » ?` : `Quel est le participe passé de « ${verb} » ?`, answer, verbDistractors(verb, past, participle, answer), `Le prétérit de « ${verb} » est « ${past} » et son participe passé est « ${participle} ».`);
+          }),
+          pairFactory(englishFacts.grammar, "Anglais · Grammaire", ([word]) => `Quelle notion correspond à « ${word} » ?`)
+        ],
+        medium: [
+          pairFactory(englishFacts.vocabulary, "Anglais · Traduction", ([word]) => `Quel mot anglais signifie « ${word} » ?`, 0, 0),
+          ...[0, 1].map((form) => (n) => {
+            const [verb, past, participle] = englishFacts.irregularVerbs[n - 1];
+            const answer = form === 0 ? past : participle;
+            return variantQuestion("Anglais · Verbes · Difficile", form === 0 ? `Complète au prétérit : « Yesterday, we ___ . » (to ${verb})` : `Complète au present perfect : « We have ___ . » (to ${verb})`, answer, verbDistractors(verb, past, participle, answer), `Le prétérit de « ${verb} » est « ${past} » et son participe passé est « ${participle} ».`);
+          }),
+          pairFactory(englishFacts.grammar, "Anglais · Connecteurs", ([word]) => `Que signifie ou exprime « ${word} » ?`),
+          pairFactory(englishFacts.vocabulary, "Anglais · Vocabulaire · Difficile", ([word]) => `Choisis la traduction correcte de « ${word} ».`)
+        ],
+        expert: [
+          pairFactory(englishFacts.grammar, "Anglais · Grammaire · Expert", ([word]) => `Quelle fonction grammaticale correspond à « ${word} » ?`),
+          ...[0, 1].map((form) => (n) => {
+            const [verb, past, participle] = englishFacts.irregularVerbs[n - 1];
+            const answer = form === 0 ? participle : past;
+            return variantQuestion("Anglais · Verbes · Expert", form === 0 ? `Donne le participe passé de « ${verb} ».` : `Donne le prétérit de « ${verb} ».`, answer, verbDistractors(verb, past, participle, answer), `Le prétérit de « ${verb} » est « ${past} » et son participe passé est « ${participle} ».`);
+          }),
+          pairFactory(englishFacts.vocabulary, "Anglais · Vocabulaire · Expert", ([word]) => `Quel est le sens de « ${word} » ?`)
+        ]
+      }
+    };
+
+    const LEVEL_COUNT = 30;
+    const QUESTIONS_PER_LEVEL = 5;
+
+    function buildThemeQuestionBank(theme) {
+      const factories = questionFactories[theme];
+      const bank = [
+        ...themes[theme].slice(0, 10),
+        ...generateQuestionGroup(factories.basic, 40),
+        ...generateQuestionGroup(factories.medium, 50),
+        ...expertThemeQuestions[theme].slice(0, 10),
+        ...generateQuestionGroup(factories.expert, 40)
+      ];
+      const prompts = new Set();
+      bank.forEach((question) => {
+        const promptKey = question.prompt.trim().toLocaleLowerCase();
+        if (prompts.has(promptKey)) throw new Error(`Question répétée dans le thème ${theme} : ${question.prompt}`);
+        prompts.add(promptKey);
+        if (question.options.length !== 4 || new Set(question.options).size !== 4 || !Number.isInteger(question.answer) || question.answer < 0 || question.answer > 3) {
+          throw new Error(`Question invalide dans le thème ${theme} : ${question.prompt}`);
+        }
+      });
+      if (bank.length !== LEVEL_COUNT * QUESTIONS_PER_LEVEL) throw new Error(`Le thème ${theme} doit contenir exactement 150 questions.`);
+      return bank;
+    }
+
+    const themeLevelBanks = Object.fromEntries(Object.keys(themes).map((theme) => {
+      const bank = buildThemeQuestionBank(theme);
+      const levels = Array.from({ length: LEVEL_COUNT }, (_, index) => bank.slice(index * QUESTIONS_PER_LEVEL, (index + 1) * QUESTIONS_PER_LEVEL));
+      return [theme, levels];
+    }));
+
+    const introPanel = document.getElementById("intro-panel");
+    const selectionPanel = document.getElementById("selection-panel");
+    const quizPanel = document.getElementById("quiz-panel");
+    const resultPanel = document.getElementById("result-panel");
+    const progressTrack = document.querySelector(".progress-track");
+    const timer = document.getElementById("timer");
+    const timerValue = document.getElementById("timer-value");
+    const feedback = document.getElementById("feedback");
+    const nextRow = document.getElementById("next-row");
+    let questionIndex = 0;
+    let score = 0;
+    let secondsLeft = 20;
+    let clock = null;
+    let answered = false;
+    let activeMode = "timed";
+    let activeQuestions = questions;
+
+    const PROFILE_KEY = "pulse.profile.v1";
+    const PROGRESS_KEY = "pulse.progress.v1";
+    const profileStatus = document.getElementById("profile-status");
+    const savedProgress = document.getElementById("saved-progress");
+    const levelSelect = document.getElementById("level-select");
+    let activeTheme = "science";
+    let activeLevel = 1;
+
+    function showStorageError(message) {
+      profileStatus.textContent = message;
+      document.getElementById("storage-status").textContent = message;
+    }
+
+    function readSavedValue(key, fallback) {
+      try {
+        const value = localStorage.getItem(key);
+        return value ? JSON.parse(value) : fallback;
+      } catch {
+        showStorageError("Le stockage local est indisponible : la progression ne sera pas conservée.");
+        return fallback;
+      }
+    }
+
+    let profile = readSavedValue(PROFILE_KEY, { firstName: "", university: "" });
+    let progress = {
+      total: 0, bestScore: 0, streak: 0, lastPlayed: "", history: [], levels: {}, campuses: {},
+      ...readSavedValue(PROGRESS_KEY, {})
+    };
+    if (!progress.levels || typeof progress.levels !== "object") progress.levels = {};
+    if (!progress.campuses || typeof progress.campuses !== "object") progress.campuses = {};
+
+    function saveValue(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+        return true;
+      } catch {
+        showStorageError("Impossible d’enregistrer les changements dans ce navigateur.");
+        return false;
+      }
+    }
+
+    function localDateKey(date = new Date()) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function daysBetween(older, newer) {
+      const [oldYear, oldMonth, oldDay] = older.split("-").map(Number);
+      const [newYear, newMonth, newDay] = newer.split("-").map(Number);
+      return (Date.UTC(newYear, newMonth - 1, newDay) - Date.UTC(oldYear, oldMonth - 1, oldDay)) / 86400000;
+    }
+
+    function renderSavedProgress() {
+      const streak = progress.lastPlayed && daysBetween(progress.lastPlayed, localDateKey()) > 1 ? 0 : progress.streak;
+      document.getElementById("streak-label").textContent = streak
+        ? `${streak} jour${streak > 1 ? "s" : ""} de suite`
+        : "Ton rendez-vous quotidien";
+      savedProgress.replaceChildren();
+      const total = document.createElement("span");
+      const totalValue = document.createElement("strong");
+      totalValue.textContent = String(progress.total);
+      total.append(totalValue, ` défi${progress.total > 1 ? "s" : ""} joué${progress.total > 1 ? "s" : ""}`);
+      const best = document.createElement("span");
+      best.append("Meilleur score : ");
+      const bestValue = document.createElement("strong");
+      bestValue.textContent = `${progress.bestScore}/5`;
+      best.append(bestValue);
+      savedProgress.append(total, best);
+    }
+
+    function getUnlockedLevel(theme) {
+      return Math.max(1, Math.min(LEVEL_COUNT, Number(progress.levels[theme]) || 1));
+    }
+
+    function renderLevelOptions() {
+      const theme = document.getElementById("theme-select").value;
+      const unlocked = getUnlockedLevel(theme);
+      const selected = Math.min(Number(levelSelect.value) || 1, unlocked);
+      levelSelect.replaceChildren();
+      for (let level = 1; level <= LEVEL_COUNT; level += 1) {
+        const option = document.createElement("option");
+        option.value = String(level);
+        option.textContent = level <= unlocked ? `Niveau ${String(level).padStart(2, "0")}` : `🔒 Niveau ${String(level).padStart(2, "0")}`;
+        option.disabled = level > unlocked;
+        levelSelect.append(option);
+      }
+      levelSelect.value = String(selected);
+      const difficulty = selected > 20 ? "Expert 🔥" : selected > 10 ? "Difficile ⚡" : "Avancé 💪";
+      const progression = selected === LEVEL_COUNT ? "dernier niveau à valider" : "3/5 en chrono pour ouvrir la suite";
+      document.getElementById("level-hint").textContent = `${unlocked}/${LEVEL_COUNT} niveaux débloqués · niveau choisi : ${difficulty} · 5 questions · ${progression}.`;
+    }
+
+    function renderThemeCards() {
+      const grid = document.getElementById("theme-grid");
+      grid.replaceChildren();
+      Object.entries(themeDetails).forEach(([theme, details]) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "theme-card";
+        button.dataset.theme = theme;
+        button.setAttribute("aria-pressed", String(document.getElementById("theme-select").value === theme));
+        button.innerHTML = `<span class="theme-card-emoji" aria-hidden="true">${details.emoji}</span><strong>${details.title}</strong><small>${details.description}</small>`;
+        button.addEventListener("click", () => {
+          document.getElementById("theme-select").value = theme;
+          renderThemeCards();
+          renderLevelOptions();
+          grid.querySelector(`[data-theme="${theme}"]`).focus();
+        });
+        grid.append(button);
+      });
+    }
+
+    function renderCampusLeaderboard() {
+      const campuses = [...document.querySelectorAll("#university option")].map((option) => option.value).filter(Boolean);
+      const currentCampus = profile.university;
+      document.getElementById("campus-copy").textContent = currentCampus
+        ? `En mode chrono, chaque bonne réponse rapporte un point à ${currentCampus}. Joue pour faire monter ton campus.`
+        : "Choisis ton université dans ton profil : chaque bonne réponse en mode chrono lui rapportera un point.";
+      const ranking = campuses.map((university) => ({
+        university,
+        points: Number(progress.campuses[university]?.points) || 0
+      })).sort((first, second) => second.points - first.points || first.university.localeCompare(second.university, "fr"));
+      const list = document.getElementById("campus-list");
+      list.replaceChildren();
+      ranking.forEach(({ university, points }, index) => {
+        const row = document.createElement("div");
+        row.className = `campus-row${university === currentCampus ? " mine" : ""}`;
+        const rank = document.createElement("span");
+        rank.className = "campus-rank";
+        rank.textContent = `${index + 1}`;
+        const name = document.createElement("span");
+        name.className = "campus-name";
+        name.textContent = university;
+        const scoreLabel = document.createElement("span");
+        scoreLabel.className = "campus-points";
+        scoreLabel.textContent = `${points} point${points > 1 ? "s" : ""}`;
+        row.append(rank, name, scoreLabel);
+        list.append(row);
+      });
+    }
+
+    function getQuestionsForLevel(theme, level) {
+      const randomize = (items) => {
+        const shuffled = [...items];
+        for (let index = shuffled.length - 1; index > 0; index -= 1) {
+          const swapIndex = Math.floor(Math.random() * (index + 1));
+          [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+        }
+        return shuffled;
+      };
+      return randomize(themeLevelBanks[theme][level - 1]).map((question) => {
+        const shuffledOptions = randomize(question.options.map((text, originalIndex) => ({ text, originalIndex })));
+        return {
+          ...question,
+          options: shuffledOptions.map((option) => option.text),
+          answer: shuffledOptions.findIndex((option) => option.originalIndex === question.answer)
+        };
+      });
+    }
+
+    function saveCompletedChallenge() {
+      const today = localDateKey();
+      if (progress.lastPlayed !== today) {
+        progress.streak = progress.lastPlayed && daysBetween(progress.lastPlayed, today) === 1 ? progress.streak + 1 : 1;
+        progress.lastPlayed = today;
+      }
+      progress.total += 1;
+      progress.bestScore = Math.max(progress.bestScore, score);
+      progress.history = [...(Array.isArray(progress.history) ? progress.history : []), {
+        date: today, score, mode: activeMode, theme: activeTheme, level: activeLevel
+      }].slice(-30);
+      if (activeMode === "timed" && profile.university) {
+        const campus = progress.campuses[profile.university] || { points: 0, challenges: 0 };
+        campus.points += score;
+        campus.challenges += 1;
+        progress.campuses[profile.university] = campus;
+      }
+      if (activeMode === "timed" && score >= 3 && activeLevel < LEVEL_COUNT) {
+        progress.levels[activeTheme] = Math.max(getUnlockedLevel(activeTheme), activeLevel + 1);
+      }
+      saveValue(PROGRESS_KEY, progress);
+      renderSavedProgress();
+      renderLevelOptions();
+      renderCampusLeaderboard();
+    }
+
+    document.getElementById("first-name").value = profile.firstName || "";
+    document.getElementById("university").value = profile.university || "";
+    if (profile.firstName) {
+      document.getElementById("greeting-eyebrow").textContent = `Ravi·e de te revoir, ${profile.firstName}`;
+    }
+    renderSavedProgress();
+    renderThemeCards();
+    renderLevelOptions();
+    renderCampusLeaderboard();
+
+    document.getElementById("level-select").addEventListener("change", renderLevelOptions);
+
+    document.querySelectorAll('input[name="mode"]').forEach((input) => {
+      input.addEventListener("change", () => {
+        const isStudy = input.value === "study" && input.checked;
+        document.getElementById("mode-hint").textContent = isStudy
+          ? "📚 Révision libre : entraîne-toi sans chrono. Pour débloquer des niveaux et marquer des points au campus, choisis le mode chrono."
+          : "⏱ En mode chrono, changer d’onglet compte comme une réponse manquée. Seul le chrono débloque des niveaux et rapporte des points au campus.";
+      });
+    });
+
+    const dateFormatter = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+    const dateText = dateFormatter.format(new Date());
+    document.getElementById("today-date").textContent = dateText.charAt(0).toUpperCase() + dateText.slice(1);
+
+    function showQuestion() {
+      const current = activeQuestions[questionIndex];
+      answered = false;
+      secondsLeft = activeLevel > 20 ? 15 : 20;
+      document.getElementById("head-counter").textContent = `Question ${questionIndex + 1} sur ${activeQuestions.length}`;
+      const details = themeDetails[activeTheme];
+      document.getElementById("question-tag").textContent = `${details.emoji} ${details.title} · N${String(activeLevel).padStart(2, "0")} · ${activeLevel > 20 ? "Expert 🔥" : activeLevel > 10 ? "Difficile ⚡" : "Avancé 💪"} · ${current.category}`;
+      document.getElementById("question-title").textContent = current.prompt;
+      document.getElementById("progress-fill").style.width = `${(questionIndex / activeQuestions.length) * 100}%`;
+      progressTrack.setAttribute("aria-valuenow", questionIndex);
+      feedback.className = "feedback";
+      nextRow.className = "next-row";
+      const answers = document.getElementById("answers");
+      answers.replaceChildren();
+      current.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.className = "answer";
+        button.type = "button";
+        button.innerHTML = `<span class="answer-key">${String.fromCharCode(65 + index)}</span><span></span>`;
+        button.lastElementChild.textContent = option;
+        button.addEventListener("click", () => submitAnswer(index));
+        answers.append(button);
+      });
+      quizPanel.classList.add("active");
+      clearInterval(clock);
+      timer.hidden = activeMode === "study";
+      if (activeMode === "timed") {
+        updateTimer();
+        clock = setInterval(() => {
+          secondsLeft -= 1;
+          updateTimer();
+          if (secondsLeft <= 0) submitAnswer(null);
+        }, 1000);
+      }
+    }
+
+    function updateRoundHeader() {
+      const details = themeDetails[activeTheme];
+      document.getElementById("round-symbol").textContent = details.emoji;
+      document.getElementById("round-title").textContent = details.title;
+      document.getElementById("round-subtitle").textContent = `Niveau ${String(activeLevel).padStart(2, "0")} · ${activeLevel > 20 ? "Expert" : activeLevel > 10 ? "Difficile" : "Avancé"}`;
+    }
+
+    function updateTimer() {
+      timerValue.textContent = `00:${String(secondsLeft).padStart(2, "0")}`;
+      timer.classList.toggle("urgent", secondsLeft <= 5);
+      timer.setAttribute("aria-label", `${secondsLeft} secondes restantes`);
+    }
+
+    function submitAnswer(selected) {
+      if (answered) return;
+      answered = true;
+      clearInterval(clock);
+      const current = activeQuestions[questionIndex];
+      const correct = selected === current.answer;
+      if (correct) score += 1;
+      document.querySelectorAll(".answer").forEach((button, index) => {
+        button.disabled = true;
+        if (index === current.answer) button.classList.add("correct");
+        else if (index === selected) button.classList.add("incorrect");
+      });
+      feedback.className = `feedback show${correct ? "" : " wrong"}`;
+      document.getElementById("feedback-heading").textContent = selected === null
+        ? `⏱ Temps écoulé · Réponse : ${current.options[current.answer]}`
+        : correct ? "🎉 Exactement !" : `😅 Pas tout à fait · Réponse : ${current.options[current.answer]}`;
+      document.getElementById("feedback-copy").textContent = current.explanation;
+      document.getElementById("next-button").innerHTML = questionIndex === activeQuestions.length - 1
+        ? 'Voir mon résultat <span class="arrow" aria-hidden="true">→</span>'
+        : 'Question suivante <span class="arrow" aria-hidden="true">→</span>';
+      nextRow.className = "next-row show";
+    }
+
+    function finishQuiz() {
+      clearInterval(clock);
+      quizPanel.classList.remove("active");
+      resultPanel.classList.add("active");
+      document.getElementById("head-counter").textContent = "Défi terminé";
+      progressTrack.setAttribute("aria-valuenow", questions.length);
+      document.getElementById("progress-fill").style.width = "100%";
+      document.getElementById("score-big").textContent = `${score}/${activeQuestions.length}`;
+      document.getElementById("share-score").textContent = `${score}/${activeQuestions.length}`;
+      const title = score === 5 ? "Impressionnant·e !" : score >= 3 ? "Belle curiosité !" : "Chaque jour, on apprend !";
+      document.getElementById("result-title").textContent = title;
+      let progressMessage = score === 5 ? "Un sans-faute, bravo !" : "À demain pour une nouvelle dose de découvertes.";
+      if (activeMode === "study") progressMessage = "En mode Révision, ton score ne débloque pas de niveau. Passe en Chrono pour progresser.";
+      else if (activeLevel === LEVEL_COUNT) progressMessage = score >= 3 ? "Tu as terminé les 30 niveaux de ce thème, bravo !" : "Dernier niveau ! Il te faut 3/5 pour le valider.";
+      else if (score >= 3) progressMessage = `Niveau ${activeLevel + 1} débloqué !`;
+      else progressMessage = "Il te faut au moins 3/5 pour débloquer le niveau suivant. Tu peux réessayer.";
+      document.getElementById("result-copy").textContent = `${profile.firstName}, tu as trouvé ${score} bonnes réponses sur ${activeQuestions.length}. ${progressMessage}`;
+      document.getElementById("share-name").textContent = `${profile.firstName} · ma curiosité du jour`;
+      document.getElementById("share-university").textContent = profile.university;
+      saveCompletedChallenge();
+      const nextLevelButton = document.getElementById("next-level-button");
+      const canAdvance = activeMode === "timed" && score >= 3 && activeLevel < LEVEL_COUNT && getUnlockedLevel(activeTheme) > activeLevel;
+      nextLevelButton.hidden = !canAdvance;
+      nextLevelButton.textContent = `Passer au niveau ${activeLevel + 1} →`;
+    }
+
+    function createShareImage() {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = 675;
+      const context = canvas.getContext("2d");
+      context.fillStyle = "#192720";
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.fillStyle = "#c9ef74";
+      context.font = "700 27px system-ui, sans-serif";
+      context.fillText("ARENEFAC  ·  DÉFI DU JOUR", 76, 91);
+      context.globalAlpha = 0.9;
+      context.font = "72px Georgia, serif";
+      context.fillText("✳", 903, 135);
+      context.globalAlpha = 1;
+      context.fillStyle = "#f7f7ed";
+      context.font = "52px Georgia, serif";
+      context.fillText(`${profile.firstName}, ma curiosité`, 76, 236, 900);
+      context.fillStyle = "#b2bdb2";
+      context.font = "21px system-ui, sans-serif";
+      context.fillText(profile.university, 76, 294, 900);
+      context.fillStyle = "#c9ef74";
+      context.font = "700 112px system-ui, sans-serif";
+      context.fillText(`${score}/5`, 76, 405);
+      context.fillStyle = "#b2bdb2";
+      context.font = "28px system-ui, sans-serif";
+      context.fillText("bonnes réponses", 260, 401);
+      context.fillText("Et toi, tu fais combien ?", 76, 514);
+      context.fillStyle = "#91a091";
+      context.font = "22px system-ui, sans-serif";
+      context.fillText(dateText, 76, 603);
+      return new Promise((resolve, reject) => {
+        canvas.toBlob((blob) => {
+          if (blob) resolve(new File([blob], "ma-curiosite-du-jour.png", { type: "image/png" }));
+          else reject(new Error("La création de l’image a échoué."));
+        }, "image/png");
+      });
+    }
+
+    function saveProfileFromForm() {
+      const nameInput = document.getElementById("first-name");
+      const universityInput = document.getElementById("university");
+      const firstName = nameInput.value.trim();
+      nameInput.setCustomValidity(firstName ? "" : "Indique ton prénom.");
+      if (!nameInput.reportValidity() || !universityInput.reportValidity()) return false;
+
+      profile = { firstName, university: universityInput.value };
+      if (saveValue(PROFILE_KEY, profile)) {
+        profileStatus.textContent = "";
+        document.getElementById("storage-status").textContent = "";
+      }
+      renderCampusLeaderboard();
+      document.getElementById("greeting-eyebrow").textContent = `C’est parti, ${profile.firstName} !`;
+      return true;
+    }
+
+    document.getElementById("choose-theme-button").addEventListener("click", () => {
+      if (!saveProfileFromForm()) return;
+      introPanel.style.display = "none";
+      selectionPanel.classList.add("active");
+      renderThemeCards();
+      renderLevelOptions();
+    });
+
+    document.getElementById("back-to-profile").addEventListener("click", () => {
+      selectionPanel.classList.remove("active");
+      introPanel.style.display = "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("start-button").addEventListener("click", () => {
+      activeMode = document.querySelector('input[name="mode"]:checked').value;
+      activeTheme = document.getElementById("theme-select").value;
+      activeLevel = Number(levelSelect.value) || 1;
+      activeQuestions = getQuestionsForLevel(activeTheme, activeLevel);
+      updateRoundHeader();
+      score = 0;
+      questionIndex = 0;
+      selectionPanel.classList.remove("active");
+      showQuestion();
+    });
+
+    document.getElementById("change-theme-button").addEventListener("click", () => {
+      if (!window.confirm("Abandonner cette manche sans enregistrer le score et choisir un autre thème ?")) return;
+      clearInterval(clock);
+      quizPanel.classList.remove("active");
+      selectionPanel.classList.add("active");
+      document.getElementById("head-counter").textContent = "À toi de jouer";
+      document.getElementById("share-status").textContent = "";
+      renderThemeCards();
+      renderLevelOptions();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("next-level-button").addEventListener("click", () => {
+      if (activeMode !== "timed" || score < 3 || activeLevel >= LEVEL_COUNT || getUnlockedLevel(activeTheme) <= activeLevel) return;
+      activeLevel += 1;
+      levelSelect.value = String(activeLevel);
+      activeQuestions = getQuestionsForLevel(activeTheme, activeLevel);
+      questionIndex = 0;
+      score = 0;
+      document.getElementById("next-level-button").hidden = true;
+      document.getElementById("share-status").textContent = "";
+      resultPanel.classList.remove("active");
+      selectionPanel.classList.remove("active");
+      introPanel.style.display = "none";
+      updateRoundHeader();
+      showQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && activeMode === "timed" && quizPanel.classList.contains("active") && !answered) {
+        submitAnswer(null);
+        document.getElementById("feedback-heading").textContent = "👀 Changement d’onglet : réponse manquée.";
+      }
+    });
+
+    document.getElementById("next-button").addEventListener("click", () => {
+      questionIndex += 1;
+      if (questionIndex >= activeQuestions.length) finishQuiz();
+      else showQuestion();
+    });
+
+    document.getElementById("restart-button").addEventListener("click", () => {
+      resultPanel.classList.remove("active");
+      score = 0;
+      questionIndex = 0;
+      activeQuestions = getQuestionsForLevel(activeTheme, activeLevel);
+      document.getElementById("share-status").textContent = "";
+      updateRoundHeader();
+      showQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("change-theme-result-button").addEventListener("click", () => {
+      resultPanel.classList.remove("active");
+      selectionPanel.classList.add("active");
+      document.getElementById("head-counter").textContent = "À toi de jouer";
+      document.getElementById("share-status").textContent = "";
+      renderThemeCards();
+      renderLevelOptions();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("share-button").addEventListener("click", async () => {
+      const shareText = `J’ai fait ${score}/5 au Défi du Jour d’AreneFac ! Et toi, tu fais combien ?`;
+      const shareStatus = document.getElementById("share-status");
+      try {
+        if (navigator.share && navigator.canShare) {
+          const image = await createShareImage();
+          const shareData = { title: "Mon Défi du Jour", text: shareText, files: [image] };
+          if (navigator.canShare(shareData)) {
+            await navigator.share(shareData);
+            shareStatus.textContent = "Ta carte est prête à être partagée ✳";
+            return;
+          }
+        }
+        if (navigator.share) {
+          await navigator.share({ title: "Mon Défi du Jour", text: shareText });
+          shareStatus.textContent = "Ta carte est prête à être partagée ✳";
+        } else if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(shareText);
+          shareStatus.textContent = "Résultat copié ! Envoie-le à tes ami·es ✳";
+        } else {
+          shareStatus.textContent = "Le partage n’est pas disponible dans ce navigateur.";
+        }
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          shareStatus.textContent = "Impossible de partager pour le moment. Réessaie bientôt.";
+        }
+      }
+    });
+
+    document.getElementById("download-button").addEventListener("click", async () => {
+      const shareStatus = document.getElementById("share-status");
+      try {
+        const image = await createShareImage();
+        const imageUrl = URL.createObjectURL(image);
+        const link = document.createElement("a");
+        link.href = imageUrl;
+        link.download = image.name;
+        link.click();
+        URL.revokeObjectURL(imageUrl);
+        shareStatus.textContent = "Ta carte a été téléchargée ✳";
+      } catch {
+        shareStatus.textContent = "Impossible de créer l’image pour le moment. Réessaie bientôt.";
+      }
+    });
+  </script>
+</body>
+</html>
