@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f2ed">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23192720'/%3E%3Cpath d='m22 6-13 18h9l-1 12 15-20h-10z' fill='%23c9ef74'/%3E%3C/svg%3E">
-  <title>Le Défi du Jour — AreneFac</title>
+  <meta name="description" content="Campus Clash : des quiz interactifs, huit thèmes et une progression à ton rythme.">
+  <meta property="og:title" content="Campus Clash — apprendre en jouant">
+  <meta property="og:description" content="Des quiz interactifs, huit thèmes et une progression à ton rythme.">
+  <title>Campus Clash — apprendre en jouant</title>
   <style>
     :root {
       color-scheme: light;
@@ -24,38 +27,68 @@
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; background: var(--paper); color: var(--ink); }
     button { font: inherit; }
-    .app { min-height: 100vh; display: grid; grid-template-columns: 258px minmax(0, 1fr); }
-    .sidebar {
-      min-height: 100vh; padding: 29px 24px 24px; display: flex; flex-direction: column;
-      background: var(--sidebar); color: #f5f6ef;
+    .app { min-height: 100vh; }
+    .site-header {
+      position: sticky; top: 0; z-index: 20; min-height: 70px; display: flex; align-items: center;
+      justify-content: space-between; gap: 28px; padding: 12px clamp(16px, 5vw, 72px);
+      border-bottom: 1px solid #334239; color: #f5f6ef; background: var(--sidebar);
     }
-    .brand { display: flex; align-items: center; gap: 11px; font-size: 15px; font-weight: 800; letter-spacing: .12em; }
+    .brand { display: flex; align-items: center; gap: 11px; color: inherit; font-size: 15px; font-weight: 800; letter-spacing: .12em; text-decoration: none; }
     .brand-mark { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; color: var(--sidebar); background: var(--green); }
     .brand-mark svg { width: 19px; height: 19px; }
-    .side-label { margin: 62px 0 15px; color: #87948b; font-size: 10px; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
-    .daily-item { display: flex; align-items: center; gap: 12px; padding: 13px 12px; border: 1px solid #39483e; border-radius: 12px; background: #23332a; }
-    .daily-icon { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: #334639; font-size: 17px; }
-    .daily-item strong { display: block; font-size: 12px; }
-    .daily-item span { display: block; margin-top: 4px; color: #a7b2aa; font-size: 10px; }
-    .side-note { margin-top: auto; padding: 17px 15px; border: 1px solid #35443a; border-radius: 14px; background: #202f26; }
-    .side-note .spark { color: var(--green); font-size: 18px; }
-    .side-note p { margin: 10px 0 0; color: #d3dad3; font-size: 11px; line-height: 1.65; }
-    .side-note b { color: #fff; }
-    .side-footer { padding-top: 18px; color: #839087; font-size: 10px; }
-
-    .main { min-width: 0; padding: 25px clamp(22px, 5vw, 72px) 50px; }
+    .brand-copy { display: grid; gap: 3px; }
+    .brand-context { color: #b6c4b8; font-size: 9px; font-weight: 550; letter-spacing: .04em; }
+    .site-nav { display: flex; align-items: center; justify-content: flex-end; gap: 5px; }
+    .site-nav a { padding: 9px 10px; border-radius: 8px; color: #e3e9e2; font-size: 11px; font-weight: 700; text-decoration: none; transition: background .16s, color .16s; }
+    .site-nav a:hover, .site-nav a:focus-visible { color: #fff; background: #293a30; }
+    .site-nav a:focus-visible, .hero-link:focus-visible, .site-footer a:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+    .site-nav .nav-cta { margin-left: 5px; color: var(--sidebar); background: var(--green); }
+    .site-nav .nav-cta:hover { color: var(--sidebar); background: #bce562; }
+    .main { min-width: 0; padding: 16px clamp(16px, 5vw, 72px) 50px; }
     .topbar { display: flex; justify-content: space-between; align-items: center; max-width: 1060px; margin: 0 auto; }
     .date { color: var(--muted); font-size: 12px; font-weight: 600; }
     .streak { display: inline-flex; align-items: center; gap: 7px; padding: 9px 13px; border: 1px solid #e1e3d9; border-radius: 99px; background: #fafaf6; font-size: 11px; font-weight: 700; }
     .streak span { color: var(--orange); font-size: 14px; }
-    .duel-link { display: inline-flex; align-items: center; gap: 7px; color: #53614f; text-decoration: none; font-size: 11px; font-weight: 750; }
-    .duel-link::before { content: "🏆"; font-size: 14px; }
-    .duel-link:hover { color: #263d29; text-decoration: underline; }
-    .content { width: min(100%, 820px); margin: clamp(36px, 7vh, 68px) auto 0; }
+    .content { width: min(100%, 1000px); margin: clamp(24px, 5vh, 48px) auto 0; }
+    .hero-panel { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr); align-items: center; gap: clamp(26px, 5vw, 58px); }
     .eyebrow { display: flex; align-items: center; gap: 9px; color: #59715b; font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
     .eyebrow::before { content: ""; width: 20px; height: 2px; background: var(--orange); }
     h1 { margin: 14px 0 10px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(36px, 5vw, 58px); font-weight: 500; letter-spacing: -.045em; line-height: 1.04; }
     .intro-copy { max-width: 480px; margin: 0; color: #68736c; font-size: 14px; line-height: 1.7; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 21px; }
+    .hero-link { min-height: 43px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 16px; border: 1px solid #dfe3d8; border-radius: 10px; color: var(--ink); background: #fafaf6; font-size: 11px; font-weight: 800; text-decoration: none; transition: transform .16s, background .16s; }
+    .hero-link:hover { transform: translateY(-1px); background: #fff; }
+    .hero-link.primary { border-color: var(--green); background: var(--green); }
+    .hero-link.primary:hover { background: #bce562; }
+    .hero-preview { padding: clamp(20px, 3vw, 30px); border: 1px solid #e4e6dc; border-radius: 20px; background: var(--white); box-shadow: 0 16px 45px #2736280c; }
+    .hero-preview-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 15px; border-bottom: 1px solid var(--line); color: #657067; font-size: 10px; font-weight: 750; }
+    .hero-preview-dot { width: 9px; height: 9px; margin-right: 5px; display: inline-block; border-radius: 50%; background: #9dc85e; }
+    .hero-preview h2 { margin: 20px 0 6px; font-family: Georgia, serif; font-size: 22px; font-weight: 500; }
+    .hero-preview > p { margin: 0; color: #717a73; font-size: 11px; line-height: 1.6; }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 20px; }
+    .hero-stat { padding: 11px 8px; border-radius: 11px; background: #f3f5ed; text-align: center; }
+    .hero-stat strong { display: block; color: #31462c; font-size: 17px; }
+    .hero-stat span { display: block; margin-top: 4px; color: #717a73; font-size: 9px; }
+    .how-section { margin-top: 52px; scroll-margin-top: 100px; }
+    .steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .step-card { min-height: 145px; padding: 18px; border: 1px solid #e5e5dd; border-radius: 15px; background: var(--white); }
+    .step-number { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; color: #31462c; background: #eef4df; font-size: 12px; font-weight: 850; }
+    .step-card h3 { margin: 13px 0 6px; font-size: 13px; }
+    .step-card p { margin: 0; color: #717a73; font-size: 11px; line-height: 1.65; }
+    .platform-section { margin-top: 52px; scroll-margin-top: 100px; }
+    .section-heading { max-width: 660px; margin-bottom: 20px; }
+    .section-heading h2 { margin: 10px 0 8px; font-family: Georgia, serif; font-size: clamp(25px, 3.2vw, 34px); font-weight: 500; letter-spacing: -.03em; }
+    .section-heading p { margin: 0; color: #68736c; font-size: 12px; line-height: 1.7; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .feature-card { min-height: 174px; padding: 18px; border: 1px solid #e5e5dd; border-radius: 15px; background: var(--white); }
+    .feature-icon { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: #eef4df; font-size: 17px; }
+    .feature-card h3, .audience-card h3 { margin: 14px 0 6px; font-size: 13px; }
+    .feature-card p, .audience-card p { margin: 0; color: #717a73; font-size: 11px; line-height: 1.65; }
+    .site-footer { display: flex; justify-content: space-between; gap: 14px; margin-top: 28px; padding: 18px 0 0; border-top: 1px solid #e0e1d8; color: #78817b; font-size: 10px; line-height: 1.6; }
+    .site-footer nav { display: flex; flex-wrap: wrap; gap: 14px; }
+    .site-footer a { color: #53614f; font-weight: 700; text-decoration: none; }
+    .site-footer a:hover { text-decoration: underline; }
+    .challenge[id] { scroll-margin-top: 100px; }
     .challenge { margin-top: 31px; overflow: hidden; border: 1px solid #e5e5dd; border-radius: 20px; background: var(--white); box-shadow: 0 14px 40px #2736280b; }
     .challenge-head { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding: 19px 24px; border-bottom: 1px solid var(--line); }
     .round-info { display: flex; align-items: center; gap: 11px; }
@@ -197,17 +230,25 @@
     .campus-footnote { margin: 13px 0 0; color: #8a928b; font-size: 9px; line-height: 1.5; }
 
     @media (max-width: 760px) {
-      .app { display: block; }
-      .sidebar { min-height: auto; padding: 15px 20px; flex-direction: row; align-items: center; justify-content: space-between; }
-      .side-label, .daily-item, .side-note, .side-footer { display: none; }
+      .site-header { flex-wrap: wrap; gap: 10px; padding-block: 10px; }
+      .site-nav { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; }
+      .site-nav a { display: flex; align-items: center; justify-content: center; min-height: 36px; padding: 6px 3px; font-size: 9px; line-height: 1.25; text-align: center; }
+      .site-nav .nav-cta { grid-column: 1 / -1; margin-left: 0; }
       .brand-mark { width: 31px; height: 31px; }
-      .main { padding: 18px 20px 35px; }
-      .content { margin-top: 41px; }
+      .main { padding: 14px 20px 35px; }
+      .content { margin-top: 24px; }
+      .hero-panel { grid-template-columns: minmax(0, 1fr) minmax(230px, .85fr); gap: 20px; }
       .challenge { margin-top: 25px; }
+      .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 520px) {
+      .site-header { padding-inline: 15px; }
+      .brand-context { display: none; }
       .main { padding-inline: 15px; }
-      .content { margin-top: 34px; }
+      .content { margin-top: 20px; }
+      .hero-panel { grid-template-columns: 1fr; }
+      .hero-preview { max-width: 430px; }
       .intro-panel { grid-template-columns: 1fr; }
       .profile-fields { grid-template-columns: 1fr; }
       .theme-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -223,8 +264,12 @@
       .result-score strong { font-size: 25px; }
       .result-top h2 { font-size: 24px; }
       .date { font-size: 11px; }
-      .duel-link { font-size: 0; }
       .campus-section { padding: 18px 15px; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .feature-card { min-height: auto; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .pricing-card { align-items: flex-start; flex-direction: column; padding: 19px; }
+      .site-footer { align-items: flex-start; flex-direction: column; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
@@ -233,42 +278,108 @@
 </head>
 <body>
   <div class="app">
-    <aside class="sidebar" aria-label="Navigation">
-      <div class="brand">
+    <header class="site-header">
+      <a class="brand" href="#accueil" aria-label="Campus Clash, accueil">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none"><path d="M13.2 2.8 5.7 13h5.1l-.5 8.2L18.3 11h-5.2l.1-8.2Z" fill="currentColor"/></svg>
         </span>
-        <span>AreneFac</span>
-      </div>
-      <p class="side-label">Ton espace</p>
-      <div class="daily-item">
-        <span class="daily-icon" aria-hidden="true">✦</span>
-        <div><strong>Défi du jour</strong><span>Une pause qui fait du bien</span></div>
-      </div>
-      <div class="side-note">
-        <span class="spark" aria-hidden="true">✳</span>
-        <p><b>5 minutes pour toi.</b><br>Un petit défi chaque jour, de grandes idées toute l’année.</p>
-      </div>
-      <div class="side-footer">Apprendre, un jour à la fois.</div>
-    </aside>
+        <span class="brand-copy"><span>Campus Clash</span><small class="brand-context">Apprendre en jouant</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="#accueil">Accueil</a>
+        <a href="#fonctionnalites">Fonctionnalités</a>
+        <a href="#comment-ca-marche">Comment ça marche</a>
+        <a href="#campus-duel">Classement</a>
+        <a class="nav-cta" href="#defi">Jouer <span aria-hidden="true">→</span></a>
+      </nav>
+    </header>
 
     <main class="main">
       <header class="topbar">
         <span class="date" id="today-date"></span>
-        <a class="duel-link" href="#campus-duel">Classement campus</a>
         <span class="streak"><span aria-hidden="true">✳</span> <span id="streak-label">Ton rendez-vous quotidien</span></span>
       </header>
 
-      <section class="content" aria-labelledby="page-title">
-        <div class="eyebrow" id="greeting-eyebrow">Le rendez-vous du jour</div>
-        <h1 id="page-title">Un peu de curiosité.<br>Beaucoup de plaisir.</h1>
-        <p class="intro-copy">Cinq questions, quelques minutes et de nouvelles choses à raconter. Prêt·e à relever le défi ?</p>
+      <section class="content" id="accueil" aria-labelledby="page-title">
+        <div class="hero-panel">
+          <div class="hero-copy">
+            <div class="eyebrow" id="greeting-eyebrow">Campus Clash · apprendre en jouant</div>
+            <h1 id="page-title">Un peu de curiosité.<br>Beaucoup de plaisir.</h1>
+            <p class="intro-copy">Des quiz courts, des explications utiles et des défis à ton rythme. Découvre huit thèmes et progresse question après question.</p>
+            <div class="hero-actions">
+              <a class="hero-link primary" href="#defi">Commencer un défi <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <aside class="hero-preview" aria-label="Aperçu des défis">
+            <div class="hero-preview-top"><span><span class="hero-preview-dot" aria-hidden="true"></span>Ton prochain défi</span><span>À ton rythme</span></div>
+            <h2>Un défi, cinq questions.</h2>
+            <p>Choisis un sujet, teste tes connaissances et découvre les réponses expliquées.</p>
+            <div class="hero-stats">
+              <div class="hero-stat"><strong>08</strong><span>thèmes</span></div>
+              <div class="hero-stat"><strong>30</strong><span>niveaux</span></div>
+              <div class="hero-stat"><strong>05</strong><span>questions</span></div>
+            </div>
+          </aside>
+        </div>
 
-        <section class="challenge" aria-label="Défi du jour">
+        <section class="platform-section" id="fonctionnalites" aria-labelledby="features-title">
+          <div class="section-heading">
+            <div class="eyebrow">Une appli éducative pour tous</div>
+            <h2 id="features-title">Apprendre à son rythme, question après question</h2>
+            <p>Des sessions courtes pour découvrir, réviser et mesurer ses progrès — sur mobile comme sur ordinateur.</p>
+          </div>
+          <div class="feature-grid">
+            <article class="feature-card">
+              <span class="feature-icon" aria-hidden="true">🧠</span>
+              <h3>Quiz et retours immédiats</h3>
+              <p>Cinq questions par manche, des explications après chaque réponse et un choix entre chrono et révision libre.</p>
+            </article>
+            <article class="feature-card">
+              <span class="feature-icon" aria-hidden="true">🌱</span>
+              <h3>Une progression personnalisée</h3>
+              <p>Huit thèmes, 30 niveaux chacun, des séries jusqu’au niveau Expert et un suivi conservé sur ton appareil.</p>
+            </article>
+            <article class="feature-card">
+              <span class="feature-icon" aria-hidden="true">📱</span>
+              <h3>Accessible partout</h3>
+              <p>Ouvre Campus Clash dans ton navigateur, sur téléphone ou ordinateur, et joue à ton rythme.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="how-section" id="comment-ca-marche" aria-labelledby="how-title">
+          <div class="section-heading">
+            <div class="eyebrow">Facile à démarrer</div>
+            <h2 id="how-title">Comment ça marche ?</h2>
+            <p>Ton premier défi se lance en quelques étapes, directement sur cette page.</p>
+          </div>
+          <div class="steps-grid">
+            <article class="step-card">
+              <span class="step-number">1</span>
+              <h3>Choisis ton campus</h3>
+              <p>Renseigne ton prénom et ton université pour personnaliser ton profil sur cet appareil.</p>
+            </article>
+            <article class="step-card">
+              <span class="step-number">2</span>
+              <h3>Choisis un défi</h3>
+              <p>Sélectionne un thème, un niveau et le mode Chrono ou Révision libre.</p>
+            </article>
+            <article class="step-card">
+              <span class="step-number">3</span>
+              <h3>Réponds et progresse</h3>
+              <p>Joue cinq questions, lis les explications et débloque la suite en mode Chrono.</p>
+            </article>
+          </div>
+          <div class="hero-actions">
+            <a class="hero-link primary" href="#defi">Choisir mon défi <span aria-hidden="true">→</span></a>
+          </div>
+        </section>
+
+        <section class="challenge" id="defi" aria-label="Défi du jour">
           <div class="challenge-head">
             <div class="round-info">
               <span class="round-symbol" id="round-symbol" aria-hidden="true">🧠</span>
-              <div><strong id="round-title">Culture générale</strong><small id="round-subtitle">Édition du jour · #042</small></div>
+              <div><strong id="round-title">Culture générale</strong><small id="round-subtitle">8 thèmes · 30 niveaux · 5 questions</small></div>
             </div>
             <span class="question-counter" id="head-counter">À toi de jouer</span>
           </div>
@@ -343,7 +454,6 @@
                 <span aria-hidden="true">🤫</span>
                 <div><strong>Pas de triche !</strong> Questions et réponses mélangées à chaque manche, chrono actif et aucun retour aux questions précédentes.</div>
               </div>
-              <p class="no-cheat-detail">L’anti-triche reste une protection de prototype dans le navigateur. Un classement fiable entre appareils demandera une validation côté serveur.</p>
               <div class="selection-actions">
                 <button class="share-button" id="back-to-profile">← Mon profil</button>
                 <button class="start-button" id="start-button">Lancer le défi <span class="arrow" aria-hidden="true">→</span></button>
@@ -379,7 +489,7 @@
                 <div><div class="eyebrow">Défi terminé</div><h2 id="result-title">Bien joué !</h2><p id="result-copy"></p></div>
               </div>
               <div class="share-card" id="share-card">
-                <div class="share-brand">ARENEFAC · DÉFI DU JOUR</div>
+                <div class="share-brand">CAMPUS CLASH · DÉFI DU JOUR</div>
                 <h3 id="share-name">Ma curiosité du jour</h3>
                 <div class="share-motto" id="share-university"></div>
                 <div class="share-score"><span id="share-score">0/5</span> <small>bonnes réponses</small></div>
@@ -403,10 +513,20 @@
           </div>
           <p class="campus-copy" id="campus-copy">En mode chrono, chaque bonne réponse rapporte un point à ton université. Joue pour faire monter ton campus.</p>
           <div class="campus-list" id="campus-list" aria-live="polite"></div>
-          <p class="campus-footnote">Prototype local : les points sont sauvegardés sur cet appareil. Un classement partagé entre étudiant·es nécessitera un serveur.</p>
+          <p class="campus-footnote">Classement calculé avec les points enregistrés sur cet appareil.</p>
         </section>
         <div class="below-note"><span aria-hidden="true">✳</span> Pas besoin d’être expert·e. Juste curieux·se.</div>
         <div class="profile-status" id="storage-status" role="status" aria-live="polite"></div>
+        <footer class="site-footer">
+          <span>Campus Clash · la curiosité avance un jour à la fois.</span>
+          <nav aria-label="Liens de pied de page">
+            <a href="#accueil">Accueil</a>
+            <a href="#fonctionnalites">Fonctionnalités</a>
+            <a href="#comment-ca-marche">Comment ça marche</a>
+            <a href="#campus-duel">Classement campus</a>
+            <a href="#defi">Défi du jour</a>
+          </nav>
+        </footer>
       </section>
     </main>
   </div>
@@ -1860,7 +1980,7 @@
       context.fillRect(0, 0, canvas.width, canvas.height);
       context.fillStyle = "#c9ef74";
       context.font = "700 27px system-ui, sans-serif";
-      context.fillText("ARENEFAC  ·  DÉFI DU JOUR", 76, 91);
+      context.fillText("CAMPUS CLASH  ·  DÉFI DU JOUR", 76, 91);
       context.globalAlpha = 0.9;
       context.font = "72px Georgia, serif";
       context.fillText("✳", 903, 135);
@@ -1996,7 +2116,7 @@
     });
 
     document.getElementById("share-button").addEventListener("click", async () => {
-      const shareText = `J’ai fait ${score}/5 au Défi du Jour d’AreneFac ! Et toi, tu fais combien ?`;
+      const shareText = `J’ai fait ${score}/5 au Défi du Jour de Campus Clash ! Et toi, tu fais combien ?`;
       const shareStatus = document.getElementById("share-status");
       try {
         if (navigator.share && navigator.canShare) {
